@@ -1,0 +1,83 @@
+[
+  {
+    "slug": "trek-for-troops",
+    "sourceHeading": "Trek for Troops",
+    "displayTitle": "Trek for Troops",
+    "category": "Leadership",
+    "status": "Philanthropy initiative",
+    "subtitle": "A long-distance cycling initiative for the Wounded Warrior Project.",
+    "visual": "trek",
+    "mark": "TFT",
+    "highlights": [
+      {"label": "Beneficiary", "value": "Wounded Warrior Project"},
+      {"label": "Focus", "value": "Cycling, fundraising, logistics"}
+    ],
+    "related": ["creative-media"]
+  },
+  {
+    "slug": "bereading",
+    "sourceHeading": "BeReading — Founder & Product Developer",
+    "displayTitle": "BeReading",
+    "category": "Technology",
+    "status": "In development",
+    "subtitle": "A social reading platform built around habits and accountability.",
+    "visual": "reading",
+    "mark": "Be",
+    "highlights": [
+      {"label": "Role", "value": "Founder and product developer"},
+      {"label": "Focus", "value": "Reading habits and social accountability"}
+    ],
+    "illustration": {
+      "steps": ["Track a reading session", "Reflect on what you read", "Share progress"],
+      "caption": "Illustration of the BeReading concept. Product screenshots are pending."
+    },
+    "related": ["nfc-productivity", "resale"]
+  },
+  {
+    "slug": "resale",
+    "sourceHeading": "Resale Intelligence & Automation",
+    "category": "Technology",
+    "status": "Ongoing experiment",
+    "subtitle": "A more systematic way to research and evaluate secondhand inventory.",
+    "visual": "resale",
+    "mark": "R",
+    "related": ["bereading", "argentina-energy"]
+  },
+  {
+    "slug": "creative-media",
+    "sourceHeading": "Photography, Videography & Digital Storytelling",
+    "displayTitle": "Digital Storytelling",
+    "category": "Creative Media",
+    "status": "Creative practice",
+    "subtitle": "Photography, filmmaking, and editing across events and outdoor experiences.",
+    "visual": "media",
+    "mark": "DS",
+    "related": ["trek-for-troops"]
+  },
+  {
+    "slug": "argentina-energy",
+    "sourceHeading": "Argentina — Energy Market & Economic Analysis",
+    "displayTitle": "Argentina Energy Analysis",
+    "category": "Research",
+    "status": "Academic research",
+    "subtitle": "A study of Argentina’s energy resources, infrastructure, trade, and policy.",
+    "visual": "energy",
+    "mark": "AR",
+    "highlights": [
+      {"label": "Sector", "value": "Energy and electricity"},
+      {"label": "Focus", "value": "Resources, infrastructure, policy"}
+    ],
+    "related": ["resale"]
+  },
+  {
+    "slug": "nfc-productivity",
+    "displayTitle": "NFC-Based Productivity System",
+    "category": "Technology",
+    "status": "Experimental concept",
+    "subtitle": "Exploring whether a physical tap can make a recurring digital routine easier to start.",
+    "bodyFile": "nfc-productivity.md",
+    "visual": "nfc",
+    "mark": "NFC",
+    "related": ["bereading"]
+  }
+]
