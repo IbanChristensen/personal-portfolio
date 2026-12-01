@@ -1,5 +1,5 @@
 import { createServer, build, loadEnv } from 'vite';
-import { cpSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { generate, escape } from './render.mjs';
@@ -13,7 +13,7 @@ const { values: options } = parseArgs({ options: {
 const dev = options.dev;
 const env = loadEnv(dev ? 'development' : 'production', root, '');
 rmSync(staging, { recursive: true, force: true });
-const { inputs, indexable, routes, siteUrl } = generate(staging, env);
+const { inputs, indexable, routes, siteUrl, base } = generate(staging, env);
 
 const rewriteRoutes = server => {
   server.middlewares.use((req, res, next) => {
@@ -58,9 +58,28 @@ if (dev) {
   await server.listen();
   server.printUrls();
 } else {
-  await build({ root, configFile: false, build: { outDir: output, rollupOptions: { input: inputs } } });
+  await build({ root, base, configFile: false, build: { outDir: output, rollupOptions: { input: inputs } } });
   cpSync(`${output}/.site`, output, { recursive: true });
   rmSync(`${output}/.site`, { recursive: true });
+  if (base !== '/') {
+    for (const route of [...routes, '/404.html']) {
+      const file = `${output}${route}${route.endsWith('/') ? 'index.html' : ''}`;
+      const withBase = path => path.startsWith('/') && !path.startsWith('//') && !path.startsWith(base)
+        ? base + path.slice(1)
+        : path;
+      const html = readFileSync(file, 'utf8').replace(
+        /\b(href|src|poster|srcset)=(["'])(.*?)\2/g,
+        (match, attribute, quote, value) => {
+          const url = attribute === 'srcset'
+            ? value.replace(/(^|,\s*)(\/[^\s,]+)/g, (_, separator, path) => separator + withBase(path))
+            : withBase(value);
+          return `${attribute}=${quote}${url}${quote}`;
+        }
+      );
+      writeFileSync(file, html);
+    }
+  }
+  writeFileSync(`${output}/.nojekyll`, '');
   writeFileSync(`${output}/robots.txt`, indexable ? `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
   writeFileSync(`${output}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${siteUrl ? routes.map(path => `<url><loc>${escape(siteUrl + path)}</loc></url>`).join('') : ''}</urlset>\n`);
 }

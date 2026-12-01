@@ -5,6 +5,6 @@
 - [ ] Confirm links and permissions for employer references, images, videos, research, organization logos, and testimonials. Verify captions and credits.
 - [ ] Approve public contact methods. Redact private phone numbers, street addresses, unapproved email addresses, links, and metadata from the downloadable PDF before adding it.
 - [ ] Check staged files for confidential work, client information, credentials, private attachments, raw footage, and large unoptimized media. Confirm the origin is `IbanChristensen/personal-portfolio`.
-- [ ] On the approved Vercel domain, set `PUBLIC_RELEASE=true` so preview metrics appear only if marked verified. Verify that the default and preview branches stay private.
+- [ ] Confirm the GitHub account plan supports Pages for a private repository. Select GitHub Actions as the Pages source after approval, then explicitly run the publishing workflow from main. The workflow omits unverified metrics.
 - [ ] Verify direct project routes, 404 behavior, galleries, navigation, mobile layout, and approved contact and résumé links on the deployed site.
 - [ ] Approve the canonical domain and social card. Enable indexing with `ALLOW_INDEXING=true` only when the production version is approved for discovery. Check robots.txt, sitemap, social previews, and optional Search Console verification.

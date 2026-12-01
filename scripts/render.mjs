@@ -57,7 +57,7 @@ export function generate(directory, env = {}) {
     if (!project) throw new Error(`Unknown evidence project: ${id}`);
     return `<a class="evidence" href="${projectUrl(id)}">${escape(project.title)}</a>`;
   }).join('');
-  const siteUrl = env.SITE_URL ? new URL(env.SITE_URL).origin : '';
+  const siteUrl = env.SITE_URL ? new URL(env.SITE_URL).href.replace(/\/+$/, '') : '';
   const publicRelease = env.PUBLIC_RELEASE === 'true';
   const indexable = publicRelease && env.ALLOW_INDEXING === 'true' && Boolean(siteUrl);
   const nav = [['Home', 'home'], ['About', 'about'], ['Experience', 'experience'], ['Projects', 'projects'], ['Skills', 'skills'], ['Contact', 'contact']];
@@ -96,7 +96,7 @@ export function generate(directory, env = {}) {
   <meta property="og:type" content="${isHome ? 'website' : 'article'}">
   <meta name="twitter:card" content="${siteUrl && sharingAsset ? 'summary_large_image' : 'summary'}">
   ${canonical ? `<link rel="canonical" href="${escape(canonical)}"><meta property="og:url" content="${escape(canonical)}">` : ''}
-  ${siteUrl && sharingAsset ? `<meta property="og:image" content="${escape(new URL(sharingAsset, siteUrl).href)}">` : ''}
+  ${siteUrl && sharingAsset ? `<meta property="og:image" content="${escape(new URL(sharingAsset.replace(/^\//, ''), siteUrl + '/').href)}">` : ''}
   ${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>` : ''}
   <link rel="stylesheet" href="/src/style.css">
   <script type="module" src="/src/client.js"></script>
@@ -224,5 +224,5 @@ ${footer}
     writeFileSync(file, html);
     inputs[slugify(path.replace(/^\//, '')) || 'home'] = file;
   }
-  return { inputs, routes: [...pages.keys()].filter(path => path !== '/404/'), siteUrl, indexable };
+  return { inputs, base: siteUrl ? new URL(siteUrl).pathname.replace(/\/?$/, '/') : '/', routes: [...pages.keys()].filter(path => path !== '/404/'), siteUrl, indexable };
 }

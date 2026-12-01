@@ -43,19 +43,15 @@ npm test
 - Upload approved media to the matching folder under `public/media/` and refer to it by root-relative URL, such as `/media/projects/bereading/reading-log.webp`. Use WebP or AVIF for photographs and screenshots. Trim and encode local videos with a poster and captions. Keep masters and private originals outside the repository. An external video or report can be a link instead of a local file.
 - Add approved contact links to `contact` in `site.json`. To turn on the résumé links, set `resume` to an object with `href` and `label` after adding the approved PDF to `public/media/documents/`. Replace the same PDF to keep the public link stable.
 
-## GitHub and Vercel
+## GitHub Pages
 
-The repository target is [IbanChristensen/personal-portfolio](https://github.com/IbanChristensen/personal-portfolio). Review the local commits and run the [publication checklist](PUBLICATION_CHECKLIST.md) before pushing to this public repository or deploying.
+The repository target is [IbanChristensen/personal-portfolio](https://github.com/IbanChristensen/personal-portfolio). Complete the [publication checklist](PUBLICATION_CHECKLIST.md) before enabling publication.
 
-After approval, import this repository into Vercel and select Node 24.x. The checked-in `vercel.json` sets the build to `npm run build` and the output to `dist`. Case study pages have their own static HTML files and support direct navigation. Use an approved domain and set these Vercel variables for the **Production** environment:
+1. Confirm that the account plan supports GitHub Pages for private repositories. GitHub Pro supports Pages for a private personal repository. The published site can still be publicly accessible.
+2. In the repository, select **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+3. When you approve publication, go to **Actions → Publish to GitHub Pages → Run workflow**. Select `main`, check the publication input, and run the workflow. Pushes alone do not start it.
+4. Open the URL reported by the deployment and check the homepage, direct project routes, media, and SEO metadata.
 
-| Variable | Purpose |
-| --- | --- |
-| `PUBLIC_RELEASE=true` | Omit preview-only statistics unless they are verified |
-| `SITE_URL=https://your-approved-domain.example` | Enable canonical URLs, social image URLs, and sitemap entries |
-| `ALLOW_INDEXING=true` | Enable search indexing after release approval and domain confirmation |
-| `GOOGLE_SITE_VERIFICATION` | Optional token for Search Console |
-
-Defaults are for private review and emit `noindex, nofollow`. This setting does not restrict access. Keep deployment protection enabled for any review deployment. Verify canonical URLs, 404s, PDF download, media, and direct case study links on the final Vercel host before announcing the site.
+The workflow builds with the Pages URL, which sets the asset and navigation prefix, and omits unverified metrics from the public build. To enable indexing after approval, set the Actions repository variable `ALLOW_INDEXING` to `true` and manually rerun the workflow. Local builds default to a root path and noindex.
 
 See [Content and verification](CONTENT_NEEDED.md), [Media inventory and requests](ASSETS_NEEDED.md), [Development log](DEVELOPMENT_LOG.md), and [Test report](TEST_REPORT.md).

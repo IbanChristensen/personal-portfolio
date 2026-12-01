@@ -23,3 +23,7 @@ Screenshots are in the local `artifacts/` directory. The directory contains one 
 ## Coverage still pending
 
 The run covered Chromium. Safari, Firefox, screen-reader usability, Lighthouse, field Core Web Vitals, and the final Vercel host remain unverified. There are no public project videos, résumé download, or contact links to exercise. Retest those when approved media and links are added.
+
+## GitHub Pages migration
+
+All 12 Chromium tests passed again after the migration. A release build for the `/personal-portfolio/` base verified local links, media URLs, and asset URLs across all eight generated HTML files. The sitemap used the expected project-site prefix, and unverified counters were omitted. The production workflow has a manual publication input and was not run.
