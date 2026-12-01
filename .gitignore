@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.site/
+artifacts/
+test-results/
+playwright-report/
+.env*
+!.env.example
+private/
+raw-media/
+*.pem
+*.key
+.DS_Store

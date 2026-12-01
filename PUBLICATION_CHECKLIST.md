@@ -1,0 +1,10 @@
+# Publication checklist
+
+- [ ] Iban approves the website, the selected repository branch, and public deployment.
+- [ ] Review the [content verification list](CONTENT_NEEDED.md), especially dates, campaign totals, figures, and team credit. Update or remove any remaining unverified claims.
+- [ ] Confirm links and permissions for employer references, images, videos, research, organization logos, and testimonials. Verify captions and credits.
+- [ ] Approve public contact methods. Redact private phone numbers, street addresses, unapproved email addresses, links, and metadata from the downloadable PDF before adding it.
+- [ ] Check staged files for confidential work, client information, credentials, private attachments, raw footage, and large unoptimized media. Confirm the origin is `IbanChristensen/personal-portfolio`.
+- [ ] On the approved Vercel domain, set `PUBLIC_RELEASE=true` so preview metrics appear only if marked verified. Verify that the default and preview branches stay private.
+- [ ] Verify direct project routes, 404 behavior, galleries, navigation, mobile layout, and approved contact and résumé links on the deployed site.
+- [ ] Approve the canonical domain and social card. Enable indexing with `ALLOW_INDEXING=true` only when the production version is approved for discovery. Check robots.txt, sitemap, social previews, and optional Search Console verification.

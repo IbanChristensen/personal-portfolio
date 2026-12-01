@@ -1,0 +1,33 @@
+{
+  "name": "personal-portfolio",
+  "version": "1.0.0",
+  "description": "Iban Christensen’s personal portfolio and online résumé",
+  "scripts": {
+    "test": "playwright test",
+    "dev": "node scripts/build.mjs --dev",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "pretest": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IbanChristensen/personal-portfolio.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/IbanChristensen/personal-portfolio/issues"
+  },
+  "homepage": "https://github.com/IbanChristensen/personal-portfolio#readme",
+  "private": true,
+  "dependencies": {
+    "marked": "^18.4.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "vite": "^8.4.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
