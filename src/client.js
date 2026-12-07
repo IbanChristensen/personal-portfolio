@@ -73,7 +73,7 @@ if ('IntersectionObserver' in window && !motion.matches) {
       if (!entry.isIntersecting) continue;
       reveal.unobserve(entry.target);
       entry.target.animate(
-        [{ transform: 'translateY(16px)', opacity: 0.64 }, { transform: 'translateY(0)', opacity: 1 }],
+        [{ transform: 'translateY(12px)' }, { transform: 'translateY(0)' }],
         { duration: 620, easing: 'cubic-bezier(.2,.75,.2,1)' }
       );
     }

@@ -8,3 +8,5 @@
 - [ ] Confirm the GitHub account plan supports Pages for a private repository. Select GitHub Actions as the Pages source after approval, then explicitly run the publishing workflow from main. The workflow omits unverified metrics.
 - [ ] Verify direct project routes, 404 behavior, galleries, navigation, mobile layout, and approved contact and résumé links on the deployed site.
 - [ ] Approve the canonical domain and social card. Enable indexing with `ALLOW_INDEXING=true` only when the production version is approved for discovery. Check robots.txt, sitemap, social previews, and optional Search Console verification.
+- [ ] Reconcile the latest résumé with the education and work dates. Verify coursework, team fundraising and chapter budget attribution, and review academic materials for confidential information.
+- [ ] Verify all main pages and both case-study groups at the live Pages prefix after approval, including legacy redirects and the removed route.

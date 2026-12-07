@@ -21,7 +21,7 @@ const server = await preview({
     configurePreviewServer(previewServer) {
       return () => previewServer.middlewares.use((req, res, next) => {
         const pathname = req.url?.split('?')[0];
-        if (pathname && /^\/(projects\/[a-z0-9-]+\/)?index\.html$/.test(pathname)
+        if (pathname && /^\/(?:[a-z0-9-]+\/)*index\.html$/.test(pathname)
           && existsSync(new URL(`../dist${pathname}`, import.meta.url))) return next();
         res.statusCode = 404;
         res.setHeader('Content-Type', 'text/html; charset=utf-8');

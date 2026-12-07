@@ -27,10 +27,12 @@ Formats and dimensions are recommendations for optimized web exports. Keep origi
 | `trek-map.webp`, `route-2025.gpx` | `projects/trek-for-troops/` | Trek for Troops | Landscape, 1600×1000 for map | WebP, GPX | Accurate route screen or verified data for a future interactive visualization | Optional |
 | `trek-poster.webp`, `trek-film.mp4`, `trek-film.vtt` | `projects/trek-for-troops/` | Trek for Troops | Landscape, 1920×1080 | WebP, MP4, VTT | Documentary footage with captions | Optional |
 | `reading-log.webp`, `reading-feed.webp` | `projects/bereading/` | BeReading | Portrait, 900×1600 | WebP | Approved product screenshots | Optional |
-| `resale-workflow.webp`, `valuation-example.pdf` | `projects/resale/` | Resale | Landscape, 1440×900 for image | WebP, PDF | Sanitized process or spreadsheet evidence | Optional |
-| `nfc-concept.webp`, `nfc-demo.mp4` | `projects/nfc-productivity/` | NFC concept | Landscape, 1440×900 or 1920×1080 | WebP, MP4 | Approved sketches and prototype evidence if available | Optional |
-| `storytelling-cover.webp`, `storytelling-01.webp` | `projects/creative-media/` | Digital Storytelling | Landscape, 1600×1000 or original crop | WebP | Approved photos and video stills | Optional |
-| `showreel-poster.webp`, `showreel.mp4`, `showreel.vtt` | `projects/creative-media/` | Digital Storytelling | Landscape, 1920×1080 | WebP, MP4, VTT | Captioned edit, event, or drone footage | Optional |
-| `argentina-energy-report.pdf`, `argentina-energy-slides.pdf`, `argentina-energy-mix.webp` | `projects/argentina-energy/` | Research | Original PDF pages; landscape, 1400×900 chart | PDF, WebP | Cited report, slides, or chart | Optional |
+| `resale-workflow.webp`, `valuation-example.pdf` | `projects/secondhand-market-analytics/` | Secondhand Market Analytics | Landscape, 1440×900 for image | WebP, PDF | Sanitized process or spreadsheet evidence | Optional |
+| `storytelling-cover.webp`, `storytelling-01.webp` | `projects/digital-storytelling/` | Digital Storytelling | Landscape, 1600×1000 or original crop | WebP | Approved photos and video stills | Optional |
+| `showreel-poster.webp`, `showreel.mp4`, `showreel.vtt` | `projects/digital-storytelling/` | Digital Storytelling | Landscape, 1920×1080 | WebP, MP4, VTT | Captioned edit, event, or drone footage | Optional |
+| `argentina-energy-report.pdf`, `argentina-energy-slides.pdf`, `argentina-energy-mix.webp` | `academic-projects/argentina-energy/` | Research | Original PDF pages; landscape, 1400×900 chart | PDF, WebP | Cited report, slides, or chart | Optional |
 | `iban-christensen-resume.pdf` | `documents/` | Navigation and Contact | Portrait, US Letter | PDF | Approved and redacted downloadable résumé | Required to enable download |
 | `portfolio-social.webp` | `profile/` | Social previews | Landscape, 1200×630 | WebP | Approved social card shared with page links | Optional |
+| `rei-market-entry-slides.pdf` | `academic-projects/rei-switzerland/` | REI Switzerland | Landscape slides | PDF | Approved pitch and research | Optional |
+| `public-risk-overview.pdf` | `academic-projects/phillips-66/` | Phillips 66 | Letter or landscape slides | PDF | Approved public summary only | Optional |
+| `ethics-case-excerpt.pdf` | `academic-projects/business-ethics/` | Corporate Ethics | Portrait, US Letter | PDF | Approved redacted excerpt | Optional |

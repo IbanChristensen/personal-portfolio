@@ -13,12 +13,12 @@ const { values: options } = parseArgs({ options: {
 const dev = options.dev;
 const env = loadEnv(dev ? 'development' : 'production', root, '');
 rmSync(staging, { recursive: true, force: true });
-const { inputs, indexable, routes, siteUrl, base } = generate(staging, env);
+const { inputs, indexable, routes, siteUrl, base, aliases } = generate(staging, env);
 
 const rewriteRoutes = server => {
   server.middlewares.use((req, res, next) => {
     const path = req.url?.split('?')[0];
-    if (path === '/projects' || !path?.startsWith('/projects/')) return next();
+    if (!path || !/^\/(?:[a-z0-9-]+\/?)*$/.test(path) || path.startsWith('/media/') || path.startsWith('/fonts/')) return next();
     if (routes.includes(`${path}/`)) {
       res.writeHead(308, { Location: `${path}/` });
       res.end();
@@ -28,10 +28,7 @@ const rewriteRoutes = server => {
     req.url = routes.includes(path) ? `/.site${path}index.html` : '/.site/404.html';
     next();
   });
-  server.middlewares.use((req, res, next) => {
-    if (req.url?.split('?')[0] === '/') req.url = '/.site/index.html';
-    next();
-  });
+
 };
 
 if (dev) {
@@ -81,5 +78,5 @@ if (dev) {
   }
   writeFileSync(`${output}/.nojekyll`, '');
   writeFileSync(`${output}/robots.txt`, indexable ? `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
-  writeFileSync(`${output}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${siteUrl ? routes.map(path => `<url><loc>${escape(siteUrl + path)}</loc></url>`).join('') : ''}</urlset>\n`);
+  writeFileSync(`${output}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${siteUrl ? routes.filter(path => !aliases.includes(path)).map(path => `<url><loc>${escape(siteUrl + path)}</loc></url>`).join('') : ''}</urlset>\n`);
 }

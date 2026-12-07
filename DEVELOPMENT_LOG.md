@@ -12,3 +12,7 @@
 ## Remaining inputs
 
 The first review can proceed with the current content. Later updates cover approved personal media, supporting evidence, verified figures, contact details, a public résumé PDF, and domain and deployment approval.
+
+## Phase 2
+
+Split the homepage into six static routes and organized case studies under ventures and academic work. Preserved the design palette and extracted shared navigation, footer, and next-page controls. Added destination pages for moved case-study links and removed the NFC entry from active content and build output. Kept the GitHub Pages workflow manual while preparing a Cloud review preview.

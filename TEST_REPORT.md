@@ -27,3 +27,12 @@ The run covered Chromium. Safari, Firefox, screen-reader usability, Lighthouse, 
 ## GitHub Pages migration
 
 All 12 Chromium tests passed again after the migration. A release build for the `/personal-portfolio/` base verified local links, media URLs, and asset URLs across all eight generated HTML files. The sitemap used the expected project-site prefix, and unverified counters were omitted. The production workflow has a manual publication input and was not run.
+
+## Phase 2 multipage revision
+
+- Production and preview builds succeeded. Output includes six main pages, eight case studies, three legacy route fallbacks, and a custom 404.
+- The updated Playwright suite passed all 12 tests in Chromium. Coverage includes primary and Next Section links, the shared footer, project filters, every case study, skills evidence, direct visits, refresh, browser history, the removed route, keyboard controls, reduced motion, and browsing with JavaScript disabled.
+- Browser captures were generated at 1440 × 900 and 390 × 844. The suite also checked layout at 768 × 1024. Inspected the desktop and mobile introduction, professional layout, and academic project index. Refined the work grid and removed a fade that temporarily reduced text contrast.
+- Axe reported no WCAG 2.0/2.1 A/AA violations on the six main pages and the Phillips 66 case study in the final run.
+- A separate Chromium smoke test served the production build under `/personal-portfolio/` and verified all 14 pages, browser asset loads, the three legacy destinations, project filtering, the sitemap, and the removed route.
+- Screenshots are available under `artifacts/phase-2/`. The Cloud preview serves the root build. The live GitHub Pages site was not updated.
