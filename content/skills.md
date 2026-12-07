@@ -16,10 +16,11 @@
 - Accounts receivable
 - Bank reconciliation
 - Financial reporting
+- Financial operations
 - Financial analysis
 - QuickBooks
 - TimeSolv
-- Microsoft Excel
+- Advanced Microsoft Excel
 - Microsoft Office
 
 ## Energy & Risk Management
@@ -70,4 +71,5 @@
 ## Languages
 
 - English
-- Fluent Spanish
+- Advanced Spanish
+- Intermediate Portuguese

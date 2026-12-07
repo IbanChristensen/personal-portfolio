@@ -1,0 +1,278 @@
+{
+  "projects/trek-for-troops/general": [
+    {
+      "src": "/media/projects/trek-for-troops/general/01-open-road.webp",
+      "alt": "Open road.",
+      "caption": "Open road.",
+      "width": 1350,
+      "height": 1800
+    },
+    {
+      "src": "/media/projects/trek-for-troops/general/02-roadside-team.webp",
+      "alt": "Roadside team.",
+      "caption": "Roadside team.",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "src": "/media/projects/trek-for-troops/general/03-three-riders.webp",
+      "alt": "Three riders.",
+      "caption": "Three riders.",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "src": "/media/projects/trek-for-troops/general/04-rider-and-support-vehicle.webp",
+      "alt": "Rider and support vehicle.",
+      "caption": "Rider and support vehicle.",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "src": "/media/projects/trek-for-troops/general/05-rider-front-view.webp",
+      "alt": "Rider front view.",
+      "caption": "Rider front view.",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "src": "/media/projects/trek-for-troops/general/06-chapter-group.webp",
+      "alt": "Chapter group.",
+      "caption": "Chapter group.",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "src": "/media/projects/trek-for-troops/general/07-team-on-road.webp",
+      "alt": "Team on road.",
+      "caption": "Team on road.",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "src": "/media/projects/trek-for-troops/general/roadside-team.webp",
+      "alt": "Team with bicycle, chapter flag and support truck.",
+      "caption": "Team with bicycle, chapter flag and support truck.",
+      "width": 1500,
+      "height": 2000
+    },
+    {
+      "src": "/media/projects/trek-for-troops/general/nighttime-team.webp",
+      "alt": "Team with Sigma Nu flags and bicycle at night.",
+      "caption": "Team with Sigma Nu flags and bicycle at night.",
+      "width": 2000,
+      "height": 1500
+    }
+  ],
+  "philanthropy/ms150": [
+    {
+      "src": "/media/philanthropy/ms150/01-finish-line-banner.webp",
+      "alt": "Finish line banner.",
+      "caption": "Finish line banner.",
+      "width": 1800,
+      "height": 1199
+    },
+    {
+      "src": "/media/philanthropy/ms150/05-team-finish-photo.webp",
+      "alt": "Team finish photo.",
+      "caption": "Team finish photo.",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "src": "/media/philanthropy/ms150/02-finish-line-celebration.webp",
+      "alt": "Finish line celebration.",
+      "caption": "Finish line celebration.",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "src": "/media/philanthropy/ms150/03-riders-celebrating.webp",
+      "alt": "Riders celebrating.",
+      "caption": "Riders celebrating.",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "src": "/media/philanthropy/ms150/04-cycling-portrait.webp",
+      "alt": "Cycling portrait.",
+      "caption": "Cycling portrait.",
+      "width": 1200,
+      "height": 1800
+    },
+    {
+      "src": "/media/philanthropy/ms150/06-three-cyclists.webp",
+      "alt": "Three cyclists.",
+      "caption": "Three cyclists.",
+      "width": 1800,
+      "height": 1350
+    }
+  ],
+  "leadership/president": [
+    {
+      "src": "/media/leadership/president/chapter-leadership-group.webp",
+      "alt": "Formal Sigma Nu leadership group portrait with a gavel.",
+      "caption": "Formal Sigma Nu leadership group portrait with a gavel.",
+      "width": 1170,
+      "height": 1462
+    }
+  ],
+  "projects/trek-for-troops/2024": [
+    {
+      "src": "/media/projects/trek-for-troops/2024/tcu-stadium-arrival.webp",
+      "alt": "Team celebrating outside TCU stadium.",
+      "caption": "Team celebrating outside TCU stadium.",
+      "width": 1024,
+      "height": 683
+    },
+    {
+      "src": "/media/projects/trek-for-troops/2024/tcu-sponsor-banner.webp",
+      "alt": "Team with the Trek for Troops sponsor banner featuring UH and TCU.",
+      "caption": "Team with the Trek for Troops sponsor banner featuring UH and TCU.",
+      "width": 2000,
+      "height": 1500
+    }
+  ],
+  "profile": [
+    {
+      "src": "/media/profile/formal-portrait.webp",
+      "alt": "Iban Christensen in a navy suit and white shirt.",
+      "caption": "Iban Christensen in a navy suit and white shirt.",
+      "width": 1290,
+      "height": 1567
+    }
+  ],
+  "projects/trek-for-troops/2023": [
+    {
+      "src": "/media/projects/trek-for-troops/2023/baylor-stadium-arrival.webp",
+      "alt": "Team outside Baylor University’s McLane Stadium.",
+      "caption": "Team outside Baylor University’s McLane Stadium.",
+      "width": 1500,
+      "height": 2000
+    }
+  ],
+  "leadership/awards": [
+    {
+      "src": "/media/leadership/awards/archegos-award-portrait.webp",
+      "alt": "Chapter excellence award at the Night of Celebration.",
+      "caption": "Chapter excellence award at the Night of Celebration.",
+      "width": 1920,
+      "height": 1280
+    },
+    {
+      "src": "/media/leadership/awards/archegos-award-stage.webp",
+      "alt": "Sigma Nu recognized with the Archegos Award.",
+      "caption": "Sigma Nu recognized with the Archegos Award.",
+      "width": 1920,
+      "height": 1280
+    },
+    {
+      "src": "/media/leadership/awards/chapter-awards-group.webp",
+      "alt": "Chapter representatives with several recognitions at the Night of Celebration.",
+      "caption": "Chapter representatives with several recognitions at the Night of Celebration.",
+      "width": 1920,
+      "height": 1280
+    }
+  ],
+  "about/backpacking": [
+    {
+      "src": "/media/about/backpacking/mountain-overlook.webp",
+      "alt": "Taking a break overlooking a rugged mountain landscape.",
+      "caption": "Taking a break overlooking a rugged mountain landscape.",
+      "width": 1440,
+      "height": 1920
+    },
+    {
+      "src": "/media/about/backpacking/backpacker-overlook.webp",
+      "alt": "Backpacking in mountainous terrain.",
+      "caption": "Backpacking in mountainous terrain.",
+      "width": 1440,
+      "height": 1920
+    },
+    {
+      "src": "/media/about/backpacking/trail-companions.webp",
+      "alt": "Backpackers on a mountain trail.",
+      "caption": "Backpackers on a mountain trail.",
+      "width": 1440,
+      "height": 1920
+    }
+  ],
+  "leadership/development": [
+    {
+      "src": "/media/leadership/development/college-of-chapters.webp",
+      "alt": "College of Chapters leadership development experience.",
+      "caption": "College of Chapters leadership development experience.",
+      "width": 1440,
+      "height": 1920
+    }
+  ],
+  "philanthropy/habitat": [
+    {
+      "src": "/media/philanthropy/habitat/women-build-2025.webp",
+      "alt": "Volunteering with Houston Habitat for Humanity at Women Build 2025.",
+      "caption": "Volunteering with Houston Habitat for Humanity at Women Build 2025.",
+      "width": 1440,
+      "height": 1920
+    }
+  ],
+  "leadership/recruitment": [
+    {
+      "src": "/media/leadership/recruitment/record-pledge-class.webp",
+      "alt": "Sigma Nu group photograph inside O’Quinn Great Hall.",
+      "caption": "Sigma Nu group photograph inside O’Quinn Great Hall.",
+      "width": 1920,
+      "height": 1280
+    }
+  ],
+  "projects/trek-for-troops/2025": [
+    {
+      "src": "/media/projects/trek-for-troops/2025/uh-osu-group.webp",
+      "alt": "University of Houston and Oklahoma State Sigma Nu chapters together during Trek for Troops 2025.",
+      "caption": "University of Houston and Oklahoma State Sigma Nu chapters together during Trek for Troops 2025.",
+      "width": 1920,
+      "height": 1280
+    },
+    {
+      "src": "/media/projects/trek-for-troops/2025/boone-pickens-stadium.webp",
+      "alt": "Trek for Troops 2025 group at Boone Pickens Stadium.",
+      "caption": "Trek for Troops 2025 group at Boone Pickens Stadium.",
+      "width": 1440,
+      "height": 1920
+    },
+    {
+      "src": "/media/projects/trek-for-troops/2025/ride-collage.webp",
+      "alt": "Trek for Troops cycling team and interchapter gathering.",
+      "caption": "Trek for Troops cycling team and interchapter gathering.",
+      "width": 1080,
+      "height": 1350
+    },
+    {
+      "src": "/media/projects/trek-for-troops/2025/roadside-support.webp",
+      "alt": "Roadside support and cycling equipment during the relay.",
+      "caption": "Roadside support and cycling equipment during the relay.",
+      "width": 1920,
+      "height": 1280
+    },
+    {
+      "src": "/media/projects/trek-for-troops/2025/sunset-team.webp",
+      "alt": "Cycling team gathered with the Sigma Nu flag at sunset.",
+      "caption": "Cycling team gathered with the Sigma Nu flag at sunset.",
+      "width": 1920,
+      "height": 1440
+    },
+    {
+      "src": "/media/projects/trek-for-troops/2025/cycling-team.webp",
+      "alt": "Team members in cycling jerseys along the route.",
+      "caption": "Team members in cycling jerseys along the route.",
+      "width": 1440,
+      "height": 1920
+    },
+    {
+      "src": "/media/projects/trek-for-troops/2025/open-road.webp",
+      "alt": "Cyclist and support vehicle on the open road.",
+      "caption": "Cyclist and support vehicle on the open road.",
+      "width": 1920,
+      "height": 1280
+    }
+  ]
+}

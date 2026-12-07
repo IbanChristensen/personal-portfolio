@@ -334,3 +334,78 @@ main { flex: 1; }
   .case main:not(:has(.case-top, .not-found)) { padding-top: 4rem; }
   .case:has(.menu-toggle[hidden]) main:not(:has(.case-top, .not-found)) { padding-top: 0; }
 }
+
+/* Phase 3 photography */
+.home .hero { background: #1c2b23; }
+.home .hero-inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: center; gap: clamp(2rem, 7vw, 7rem); }
+.home .hero-portrait { width: min(100%, 25rem); justify-self: center; padding: .65rem; border: 1px solid #a9b59a; }
+.hero-portrait img { width: 100%; height: auto; max-height: 30rem; object-fit: contain; }
+.personal-interests { align-items: start; }
+.personal-interests .prose { margin-top: 1.4rem; }
+.honors { margin-block: 1.5rem; border-left: 2px solid #727b52; padding-left: 1rem; scroll-margin-top: 5rem; }
+.honors ul { margin-block: .6rem 0; padding-left: 1.2rem; }
+.leadership-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(1.5rem, 5vw, 5rem); }
+.leadership-feature:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+.award-feature { background: #e7e9d7; padding: clamp(1rem, 3vw, 3rem); }
+.giving .leadership-feature { margin-block: 1.5rem; padding-block: 1.5rem; border-top: 1px solid var(--line); }
+.giving h3, .ride-panel h3, .general-ride-gallery h3 { font: 400 clamp(2rem, 4vw, 3.45rem)/1 var(--serif); margin-bottom: .8rem; }
+.review-note { font-size: .9rem; color: #4f573c; font-style: italic; }
+.trek-preview img { object-fit: contain; height: auto; width: 100%; }
+.project-art:has(img) { background: #18231c; }
+.project-art img { position: absolute; inset: 0; object-fit: contain; }
+.trek-impact .wrap { display: flex; align-items: center; gap: 1.5rem 3rem; flex-wrap: wrap; }
+.trek-impact h2 { font-size: clamp(1.9rem, 4vw, 3.65rem); margin-bottom: .45rem; }
+.ride-history .section-heading { margin-bottom: 1.5rem; }
+.ride-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+.ride-tabs button, .gallery-controls button { background: var(--paper); color: var(--ink); border: 1px solid #7e8569; border-radius: 3rem; min-width: 44px; min-height: 44px; padding: .35rem .8rem; }
+.ride-tabs button[aria-pressed="true"], .ride-tabs button:hover, .gallery-controls button:hover { background: var(--lime); }
+.ride-panel { border-block: 1px solid var(--line); padding-block: clamp(1.25rem, 5vw, 3.5rem); }
+.ride-panel .eyebrow { margin-bottom: .65rem; }
+.ride-distance { font-weight: 700; margin-bottom: 1rem; }
+.general-ride-gallery { margin-top: 3.2rem; max-width: 62rem; }
+.general-ride-gallery > p { margin-bottom: .9rem; }
+.media-gallery { min-width: 0; margin-block: .45rem 1rem; }
+.gallery-controls { display: flex; justify-content: flex-end; align-items: center; gap: .75rem; margin-bottom: .55rem; }
+.gallery-controls output { min-width: 3.4rem; text-align: center; font-variant-numeric: tabular-nums; }
+.gallery-controls button, .photo-viewer button:not(.viewer-close) { font-size: 1.55rem; line-height: 1; }
+.gallery-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; scrollbar-width: none; }
+.gallery-track > figure { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.gallery-image { display: grid; place-items: center; background: #19251d; aspect-ratio: 4/3; overflow: hidden; }
+.gallery-image:focus-visible { outline-offset: -4px; outline-color: var(--lime); }
+.gallery-image img, .gallery-track video { width: 100%; height: 100%; object-fit: contain; }
+.gallery-track figure:only-child .gallery-image { aspect-ratio: auto; max-height: 33rem; }
+.gallery-track figure:only-child img { width: 100%; height: auto; max-height: 33rem; }
+.gallery-track video { max-height: 30rem; background: #19251d; }
+.gallery-track figcaption { color: var(--muted); font-size: .875rem; margin-top: .55rem; }
+.photo-viewer { position: fixed; inset: 0; max-width: none; max-height: none; margin: 0; width: 100%; height: 100%; border: 0; padding: clamp(.75rem, 3vw, 2rem); background: #121a14; color: var(--paper); }
+.photo-viewer[open] { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); gap: .6rem; }
+.photo-viewer figure { grid-column: 2; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
+.photo-viewer img { width: 100%; height: 100%; object-fit: contain; }
+.photo-viewer figcaption { text-align: center; padding-top: .5rem; }
+.photo-viewer button { border: 1px solid #a9ab95; color: var(--paper); background: #243327; padding: .4rem .65rem; border-radius: 2rem; min-width: 44px; min-height: 44px; align-self: center; }
+.photo-viewer button:focus-visible { outline-color: var(--lime); }
+.viewer-close { grid-column: 1/-1; justify-self: end; }
+.viewer-previous { grid-column: 1; grid-row: 2; }
+.viewer-next { grid-column: 3; grid-row: 2; }
+@media (max-width: 760px) {
+  .home .hero { padding-block: 5.75rem 4.25rem; }
+  .home .hero-inner, .leadership-feature { grid-template-columns: minmax(0, 1fr); }
+  .home .hero-portrait { width: min(72%, 17rem); justify-self: start; }
+  .personal-interests { gap: 1rem; }
+  .photo-viewer[open] { grid-template-rows: auto minmax(0, 1fr) auto; }
+  .photo-viewer figure { grid-column: 1/-1; }
+  .viewer-previous, .viewer-next { grid-row: 3; }
+}
+.leadership-feature .gallery-track figure:only-child .gallery-image,
+.leadership-feature .gallery-track figure:only-child img { max-height: 26rem; }
+/* Constrain replaced elements to the slide frame without cropping portraits. */
+.gallery-track figure:not(:only-child) .gallery-image { position: relative; }
+.gallery-track figure:not(:only-child) .gallery-image img { position: absolute; inset: 0; }
+
+.education-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); align-items: start; gap: clamp(1.25rem, 5vw, 4.5rem); }
+.education-photo img { width: 100%; height: auto; }
+.photo-credit { font-size: .875rem; line-height: 1.5; margin-top: .55rem; }
+.case-cover .photo-credit { color: #e2e2d4; }
+.portfolio-list .project-art:not(.art-trek) img { object-fit: cover; }
+.portfolio-list .art-resale img { object-position: center 38%; }
+@media (max-width: 760px) { .education-feature { grid-template-columns: minmax(0, 1fr); } }

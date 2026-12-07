@@ -16,3 +16,9 @@ The first review can proceed with the current content. Later updates cover appro
 ## Phase 2
 
 Split the homepage into six static routes and organized case studies under ventures and academic work. Preserved the design palette and extracted shared navigation, footer, and next-page controls. Added destination pages for moved case-study links and removed the NFC entry from active content and build output. Kept the GitHub Pages workflow manual while preparing a Cloud review preview.
+
+## Phase 3
+
+Integrated 38 supplied photographs with lossless metadata removal. Built a reusable scroll-snap gallery and modal viewer, independent Trek galleries for each ride, expanded leadership and philanthropic evidence, and prepared a separate one-page résumé draft. Phase 3 is held on a local review branch.
+
+The release adds a licensed UH Cullen Building photograph and seven editorial project covers. The private Phase 3 branch preserves the provisional assets, while public history starts with a clean release snapshot.

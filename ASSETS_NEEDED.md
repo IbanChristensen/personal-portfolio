@@ -6,7 +6,6 @@ Formats and dimensions are recommendations for optimized web exports. Keep origi
 
 | Existing asset | Location and use |
 | --- | --- |
-| Editorial mountain landscape | `public/media/profile/editorial-mountains.webp` and `editorial-mountains-small.webp`, original resized to 1,920 px and 900 px. Homepage hero. The image represents a landscape and is labeled editorial imagery. [Source](https://images.unsplash.com/photo-1464822759023-fed622ff2c3b) · [Unsplash license](https://unsplash.com/license) |
 | DM Sans and Instrument Serif | `public/fonts/`, self-hosted WOFF2 and OFL license files. Used across the site. |
 | IC mark | `public/favicon.png`, generated for this portfolio. |
 | Project covers | CSS illustrations for all current projects. BeReading also includes a labeled concept mockup. |
@@ -16,8 +15,6 @@ Formats and dimensions are recommendations for optimized web exports. Keep origi
 
 | Suggested filename | Location under `public/media/` | Section | Orientation / dimensions | Format | Purpose | Priority |
 | --- | --- | --- | --- | --- | --- | --- |
-| `profile-hero.webp` | `profile/` | Homepage | Landscape, 1920×1280 | WebP | Replace illustrative landscape with approved personal work or travel imagery | Optional |
-| `iban-headshot.webp` | `profile/` | About | Portrait, 900×1125 | WebP | Professional headshot next to biography | Optional |
 | `intro-poster.webp`, `intro.mp4`, `intro.vtt` | `profile/` | About | Landscape, 1920×1080 | WebP, MP4, VTT | Accessible personal introduction | Optional |
 | `uh-campus.webp` | `education/` | Education | Landscape, 1200×800 | WebP | University context | Optional |
 | `work-photo.webp` | `experience/` | Experience | Landscape, 1200×800 | WebP | Approved workplace imagery | Optional |
@@ -36,3 +33,7 @@ Formats and dimensions are recommendations for optimized web exports. Keep origi
 | `rei-market-entry-slides.pdf` | `academic-projects/rei-switzerland/` | REI Switzerland | Landscape slides | PDF | Approved pitch and research | Optional |
 | `public-risk-overview.pdf` | `academic-projects/phillips-66/` | Phillips 66 | Letter or landscape slides | PDF | Approved public summary only | Optional |
 | `ethics-case-excerpt.pdf` | `academic-projects/business-ethics/` | Corporate Ethics | Portrait, US Letter | PDF | Approved redacted excerpt | Optional |
+
+The Phase 3 release adds 36 supplied photographs plus eight credited exterior and editorial images. See [the full asset inventory](PHOTO_INVENTORY.md) for captions and event assignments. The two provisional supplied photos remain in the local review branch. Outstanding additions include confirmed 2026 Trek photographs and video, verified route maps, event documentation, and the approved résumé PDF.
+
+The Education page uses the credited Cullen Building photo. Each case study has a supplied or editorial cover with a source and license link where applicable. The BeReading cover is illustrative pending approved screenshots.

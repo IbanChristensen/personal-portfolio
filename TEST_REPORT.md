@@ -36,3 +36,15 @@ All 12 Chromium tests passed again after the migration. A release build for the 
 - Axe reported no WCAG 2.0/2.1 A/AA violations on the six main pages and the Phillips 66 case study in the final run.
 - A separate Chromium smoke test served the production build under `/personal-portfolio/` and verified all 14 pages, browser asset loads, the three legacy destinations, project filtering, the sitemap, and the removed route.
 - Screenshots are available under `artifacts/phase-2/`. The Cloud preview serves the root build. The live GitHub Pages site was not updated.
+
+## Phase 3 photography and résumé
+
+- Both the root build and the GitHub Pages production-prefix build succeeded. A prefixed Chromium smoke test verified the six main routes, Trek's year selector and lightbox, all 36 release photo URLs, and the exclusion of the two provisional photos from the release artifact.
+- All 16 Playwright tests passed. Coverage includes all 38 preview photo URLs, independent ride galleries, touch swipes, buttons and arrow keys, portrait framing, the lightbox, Escape and focus restoration, reduced motion, no horizontal overflow, navigation, direct routes, and history.
+- Axe checks passed for the six main pages, Trek, and the open photo viewer. Chromium screenshots were taken at desktop, tablet, and mobile sizes. The visual pass reduced oversized single-photo frames, ensured full-page captures load visible gallery images, and corrected portrait containment.
+- All 38 source WebPs were checked for pixel equality after stripping EXIF and XMP. No source archives or PDFs were tracked. The one-page résumé draft is separate from the website and was checked for private contact and education-financing details.
+- The owner-only Cloud preview serves Phase 3. No GitHub push or Pages deployment was performed.
+
+### Phase 3 public release
+
+All 17 Chromium tests passed after adding the Cullen Building photo and seven editorial covers. The GitHub Pages build resolved every image URL under the repository prefix. The public commit contains 36 supplied and eight sourced photographs. The two provisional photographs and résumé draft remain outside public history.

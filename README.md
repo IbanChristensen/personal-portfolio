@@ -56,6 +56,12 @@ Each route is rendered to its own HTML file. Both project indexes link to case s
 - Upload approved media to the matching folder under `public/media/` and refer to it by root-relative URL, such as `/media/projects/bereading/reading-log.webp`. Use WebP or AVIF for photographs and screenshots. Trim and encode local videos with a poster and captions. Keep masters and private originals outside the repository. An external video or report can be a link instead of a local file.
 - Add approved contact links to `contact` in `site.json`. To turn on the résumé links, set `resume` to an object with `href` and `label` after adding the approved PDF to `public/media/documents/`. Replace the same PDF to keep the public link stable.
 
+## Phase 3 photos and ride history
+
+Place website-ready media under the matching `public/media/` directory. Add `src`, `alt`, `caption`, `width` and `height` to the group in `content/galleries.json`. Array order controls slide order. Video entries use `type: "video"` and can provide a poster and WebVTT captions. Preserve original files separately. Keep uncertain images marked `reviewOnly` until confirmed. These are excluded from the release artifact, but remove or relocate unapproved files before pushing to a public Git repository.
+
+`content/phase-3.json` holds beyond-the-classroom copy, fundraising, philanthropic initiatives, and the yearly Trek entries. Add media to the matching year key or use the general gallery when the year is unconfirmed. Configure an approved PDF in `site.resume` only after review.
+
 ## GitHub Pages
 
 The repository target is [IbanChristensen/personal-portfolio](https://github.com/IbanChristensen/personal-portfolio). Complete the [publication checklist](PUBLICATION_CHECKLIST.md) before enabling publication.

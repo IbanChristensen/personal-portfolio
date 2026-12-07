@@ -13,6 +13,15 @@ const nav = [
 ];
 const casePath = item => `/${item.academic ? 'academic-projects' : 'projects'}/${item.slug}/`;
 const primaryNav = page => page.getByRole('navigation', { name: 'Main navigation' });
+async function capture(page, path) {
+  // Load the first slide of each visible gallery for the full-page capture.
+  await page.locator('img:visible:not(.gallery-track figure:not(:first-child) img)').evaluateAll(images =>
+    Promise.all(images.map(image => {
+      image.loading = 'eager';
+      return image.decode();
+    })));
+  await page.screenshot({ path, fullPage: true });
+}
 
 for (const [name, width, height] of [['desktop', 1440, 900], ['mobile', 390, 844], ['tablet', 768, 1024]]) {
   test(`responsive layouts and browser captures · ${name}`, async ({ page }) => {
@@ -21,16 +30,16 @@ for (const [name, width, height] of [['desktop', 1440, 900], ['mobile', 390, 844
     page.on('response', response => { if (response.status() >= 400) failures.push(response.url()); });
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await mkdir('artifacts/phase-2', { recursive: true });
+    await mkdir('artifacts/phase-3', { recursive: true });
     for (const [label, path, heading = label] of nav) {
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-      if (name !== 'tablet') await page.screenshot({ path: `artifacts/phase-2/${name}-${path.split('/')[1] || 'home'}.png`, fullPage: true });
+      await capture(page, `artifacts/phase-3/${name}-${path.split('/')[1] || 'home'}.png`);
     }
-    await page.goto('/academic-projects/phillips-66/');
-    if (name !== 'tablet') await page.screenshot({ path: `artifacts/phase-2/${name}-case-study.png`, fullPage: true });
+    await page.goto('/projects/trek-for-troops/');
+    await capture(page, `artifacts/phase-3/${name}-trek.png`);
     expect(failures).toEqual([]);
   });
 }
@@ -57,14 +66,14 @@ test('primary navigation, next links, history and refresh', async ({ page }) => 
 test('short About page and visible professional progression', async ({ page }) => {
   await page.goto('/');
   const sections = await page.locator('main h2').allTextContents();
-  expect(sections).toEqual(['How I think & work.', 'What I’m learning.', 'Looking ahead.']);
+  expect(sections).toEqual(['How I think & work.', 'What I’m learning.', 'Looking ahead.', 'Beyond the classroom.']);
   await page.goto('/experience/');
   const headings = await page.locator('main h2').allTextContents();
   expect(headings).toEqual(['Education', 'Professional experience']);
   await expect(page.getByText(/Perform daily and monthly bank reconciliations/)).toBeVisible();
-  await expect(page.getByText(/Supported daily accounting operations/)).toBeVisible();
+  await expect(page.getByText(/supporting daily accounts payable operations/)).toBeVisible();
   await expect(page.getByText(/Global Energy Management \(GEM\) Track/)).toBeVisible();
-  await expect(page.getByText(/GPA/)).toHaveCount(0);
+  await expect(page.getByText('GPA: 3.55')).toBeVisible();
 });
 
 test('leadership and skills link directly to evidence', async ({ page, request }) => {
@@ -92,11 +101,13 @@ test('both project indexes open every case study; cases load directly and share 
     await expect(primaryNav(page).getByRole('link', { name: group, exact: true })).toHaveAttribute('aria-current', 'page');
     expect((await page.goto(href)).status()).toBe(200);
     await expect(page.getByRole('contentinfo')).toContainText('Iban Christensen');
+    await expect(page.getByRole('contentinfo').getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/IbanChristensen');
     await expect(page.locator('footer a[download], footer a[href^="mailto:"]')).toHaveCount(0);
   }
   for (const [, path] of nav) {
     await page.goto(path);
     await expect(page.getByRole('contentinfo')).toContainText('Iban Christensen');
+    await expect(page.getByRole('contentinfo').getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/IbanChristensen');
   }
 });
 
@@ -158,10 +169,116 @@ test('navigation without JavaScript and reduced motion', async ({ browser, page 
 });
 
 test('automated accessibility on all main pages and a case study', async ({ page }) => {
-  for (const path of [...nav.map(([, path]) => path), '/academic-projects/phillips-66/']) {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const path of [...nav.map(([, path]) => path), '/projects/trek-for-troops/']) {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
     const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
     expect(scan.violations, path).toEqual([]);
+  }
+});
+
+test('all published manifest photos have unique working image URLs and captions', async ({ request }) => {
+  const galleries = JSON.parse(await readFile(new URL('../content/galleries.json', import.meta.url), 'utf8'));
+  const assets = Object.values(galleries).flat();
+  expect(assets).toHaveLength(36);
+  expect(new Set(assets.map(asset => asset.src)).size).toBe(assets.length);
+  for (const asset of assets) {
+    const response = await request.get(asset.src);
+    expect(response.ok(), asset.src).toBeTruthy();
+    expect(response.headers()['content-type']).toContain('image/webp');
+    expect(asset.alt).toBeTruthy();
+    expect(asset.caption).toBeTruthy();
+  }
+});
+
+test('Trek years switch independent galleries and preserve the general archive', async ({ page }) => {
+  await page.goto('/projects/trek-for-troops/');
+  await expect(page.getByText('First three rides · 2023–2025')).toBeVisible();
+  for (const [year, place, photos] of [[2023, 'Baylor University', 1], [2024, 'Texas Christian University', 2], [2025, 'Oklahoma State University', 7], [2026, 'Texas State University', 0]]) {
+    const button = page.getByRole('button', { name: String(year), exact: true });
+    await button.click();
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('heading', { name: place })).toBeVisible();
+    await expect(page.locator('[data-ride]:visible')).toHaveCount(1);
+    await expect(page.locator('[data-ride]:visible img')).toHaveCount(photos);
+    if (photos > 1) {
+      const visible = page.locator('[data-ride]:visible');
+      await visible.getByRole('button', { name: 'Next photo' }).click();
+      await expect(visible.locator('output')).toHaveText(`2 / ${photos}`);
+    }
+  }
+  await expect(page.getByRole('region', { name: 'Trek photo archive' }).locator('img')).toHaveCount(9);
+});
+
+test('gallery buttons, arrow keys, full-screen viewing, Escape and focus restore', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/leadership/');
+  const awards = page.getByRole('region', { name: 'Archegos Award for Chapter Excellence photos' });
+  await expect(awards.locator('output')).toHaveText('1 / 3');
+  await awards.getByRole('button', { name: 'Next photo' }).click();
+  await expect(awards.locator('output')).toHaveText('2 / 3');
+  await awards.getByRole('button', { name: 'Previous photo' }).click();
+  await expect(awards.locator('output')).toHaveText('1 / 3');
+  await awards.locator('.gallery-track').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(awards.locator('output')).toHaveText('2 / 3');
+  const opener = awards.locator('.gallery-image').nth(1);
+  await opener.click();
+  const viewer = page.getByRole('dialog', { name: 'Full-screen photo viewer' });
+  await expect(viewer).toBeVisible();
+  await expect(viewer.getByRole('button', { name: 'Close photo' })).toBeFocused();
+  await expect(viewer.locator('img')).toHaveCSS('object-fit', 'contain');
+  expect((await new AxeBuilder({page}).include('.photo-viewer').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()).violations).toEqual([]);
+  await page.keyboard.press('ArrowRight');
+  await expect(viewer.locator('img')).toHaveAttribute('src', /chapter-awards-group/);
+  await page.keyboard.press('Escape');
+  await expect(viewer).toBeHidden();
+  await expect(opener).toBeFocused();
+  const president = page.getByRole('region', { name: 'Chapter President photos' });
+  await expect(president.getByRole('button')).toHaveCount(0);
+  await president.locator('.gallery-image').click();
+  await expect(viewer.locator('img')).toHaveAttribute('src', /chapter-leadership-group/);
+  await expect(viewer.getByRole('button', { name: 'Next photo' })).toHaveCount(0);
+});
+
+test('mobile touch swipe changes slides without overflowing the page', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  try {
+    const page = await context.newPage();
+    await page.goto('/');
+    const gallery = page.getByRole('region', { name: 'Backpacking photos' });
+    const track = gallery.locator('.gallery-track');
+    await track.scrollIntoViewIfNeeded();
+    const box = await track.boundingBox();
+    const client = await context.newCDPSession(page);
+    const y = Math.round(box.y + box.height / 2);
+    const x = Math.round(box.x + box.width - 25);
+    await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+    for (let i = 1; i <= 6; i++) {
+      await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x - i * 43, y }] });
+    }
+    await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await expect(gallery.locator('output')).not.toHaveText('1 / 3');
+    const portrait = gallery.locator('img').first();
+    const frame = gallery.locator('.gallery-image').first();
+    await expect(portrait).toHaveCSS('object-fit', 'contain');
+    expect((await portrait.boundingBox()).height).toBeCloseTo((await frame.boundingBox()).height, 0);
+
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  } finally {
+    await context.close();
+  }
+});
+
+test('education and each case study show the intended credited imagery', async ({ page }) => {
+  await page.goto('/experience/');
+  await expect(page.locator('.education-photo img')).toHaveAttribute('alt', /Cullen Building/);
+  await expect(page.locator('.education-photo figcaption')).toContainText('Brian Reading');
+  for (const item of data) {
+    await page.goto(casePath(item));
+    const photo = page.locator('.case-cover img');
+    expect(await photo.evaluate(async img => { await img.decode(); return img.naturalWidth; })).toBeGreaterThan(0);
+    if (item.hero?.source) await expect(page.locator('.case-cover figcaption')).toContainText(item.hero.license);
   }
 });

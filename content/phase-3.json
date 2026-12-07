@@ -1,0 +1,57 @@
+{
+  "interests": "Outside of my academic and professional pursuits, I enjoy backpacking, cycling, traveling, and exploring unfamiliar places.\n\nI have always been drawn to experiences that challenge me physically and mentally, whether through endurance cycling, competitive athletics, or outdoor exploration.\n\nHaving competed at the UIL State level in swimming and water polo, I continue to value the discipline, perseverance, and teamwork developed through athletics.\n\nExploring new environments and taking on unfamiliar challenges allows me to gain new perspectives, develop independence, and continue learning beyond traditional settings.",
+  "impact": {
+    "value": 55000,
+    "prefix": "$",
+    "suffix": "+",
+    "label": "Collectively raised for the Wounded Warrior Project",
+    "context": "First three rides · 2023–2025"
+  },
+  "rides": [
+    {
+      "year": 2023,
+      "destination": "Baylor University",
+      "distance": "Approximately 200 miles",
+      "occasion": "Approximately 18 hours",
+      "body": "The inaugural ride established the foundation for an annual philanthropic tradition. Organizing the original ride brought members together around a shared purpose and laid the groundwork for future fundraising."
+    },
+    {
+      "year": 2024,
+      "destination": "Texas Christian University",
+      "distance": "Approximately 290 miles",
+      "occasion": "Approximately 48 hours",
+      "body": "The second ride expanded the initiative through longer distances, sponsorship development, fundraising and more complex logistical coordination."
+    },
+    {
+      "year": 2025,
+      "destination": "Oklahoma State University",
+      "distance": "560 miles",
+      "occasion": "Approximately 48 hours",
+      "body": "The 2025 Trek for Troops marked a significant expansion of our philanthropic cycling initiative.\n\nOur team completed a 560-mile relay from the University of Houston to Oklahoma State University in approximately 48 hours, bringing together members of Sigma Nu from both universities in support of the Wounded Warrior Project.\n\nA major accomplishment of this year's initiative was expanding the project beyond our own chapter through collaboration with Oklahoma State's Sigma Nu chapter.\n\nThe journey required extensive logistical planning, rider coordination, transportation management, fundraising, communication, and interchapter collaboration.\n\nBy establishing relationships with another chapter and working toward a shared objective, we demonstrated how a student-led initiative could grow into a collaborative philanthropic tradition extending beyond a single university."
+    },
+    {
+      "year": 2026,
+      "destination": "Texas State University",
+      "distance": "Approximately 200 miles",
+      "occasion": "Veterans Day",
+      "body": "The Zeta Chi Chapter at the University of Houston and the Eta Tau Chapter at Texas State University collaborated on a Veterans Day ride. The partnership continued the tradition of interchapter cooperation in support of wounded veterans."
+    }
+  ],
+  "initiatives": [
+    {
+      "title": "Trek for Troops",
+      "body": "I created and helped lead a long-distance cycling initiative that brings chapters together in support of the Wounded Warrior Project.",
+      "href": "/projects/trek-for-troops/"
+    },
+    {
+      "title": "ACC Texas MS 150",
+      "gallery": "philanthropy/ms150",
+      "body": "Participated in the ACC Texas MS 150, a charitable endurance cycling event supporting the fight against multiple sclerosis.\n\nAlongside fellow cyclists, I took on the challenge of long-distance cycling while contributing to a collective fundraising effort. Our team raised approximately $3,000 in support of the cause.\n\nThe experience combined my passion for cycling with community involvement, teamwork, personal endurance, and charitable fundraising.\n\nIt reflects my belief that personal interests and physical challenges can serve a purpose beyond individual achievement.\n\nSkills and values demonstrated include teamwork, perseverance, community engagement, fundraising, discipline, and personal accountability."
+    },
+    {
+      "title": "Habitat for Humanity — Women Build 2025",
+      "gallery": "philanthropy/habitat",
+      "body": "Volunteered with Houston Habitat for Humanity through its 2025 Women Build initiative, contributing to community efforts to provide safe and affordable housing.\n\nWorking alongside fellow volunteers and fraternity members, I participated in hands-on community service supporting Habitat for Humanity's mission of building strength, stability, and self-reliance through housing.\n\nThe experience reinforced the importance of teamwork, community involvement, and contributing time and effort toward meaningful local causes."
+    }
+  ]
+}

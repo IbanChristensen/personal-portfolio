@@ -4,22 +4,33 @@
   "introduction": "I’m a University of Houston finance student interested in energy markets, entrepreneurship, technology, leadership, and exploration. I learn by applying ideas to real projects.",
   "description": "Iban Christensen’s portfolio of finance, leadership, entrepreneurship, research, and creative projects.",
   "location": "Houston, Texas",
-  "hero": {
-    "src": "/media/profile/editorial-mountains.webp",
-    "srcset": "/media/profile/editorial-mountains-small.webp 900w, /media/profile/editorial-mountains.webp 1920w",
-    "credit": "Mountain landscape · editorial imagery"
-  },
+  "hero": {},
   "contactText": "I’m interested in connecting with people working across finance, technology, and entrepreneurship.",
   "contactPending": "Contact details and a downloadable résumé will be added after review.",
-  "contact": [],
+  "contact": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/IbanChristensen"
+    }
+  ],
   "resume": null,
   "education": [
     {
       "organization": "University of Houston",
       "title": "Bachelor of Business Administration in Finance",
       "location": "Houston, Texas",
-      "dates": "Expected December 2026 · pending confirmation",
-      "description": "C. T. Bauer College of Business\n\nGlobal Energy Management (GEM) Track · Minor in Entrepreneurship"
+      "dates": "Expected December 2026",
+      "description": "C. T. Bauer College of Business\n\nGlobal Energy Management (GEM) Track · Minor in Entrepreneurship\n\nGPA: 3.55",
+      "image": {
+        "src": "/media/education/cullen-building.webp",
+        "alt": "Ezekiel W. Cullen Building and fountain at the University of Houston",
+        "caption": "Ezekiel W. Cullen Building · Brian Reading · resized and converted to WebP.",
+        "width": 1200,
+        "height": 900,
+        "source": "https://commons.wikimedia.org/wiki/File:Ezekiel_W._Cullen_building_3.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
     }
   ],
   "experience": [
@@ -27,40 +38,20 @@
       "title": "Accounts Payable Specialist",
       "organization": "Sprott Newsom Quattlebaum & Messenger, P.C.",
       "location": "Houston, Texas",
-      "dates": "June 2025 – Present · pending confirmation",
-      "description": "Manage accounts payable and receivable operations within a law firm, including vendor payments, deposits, invoice reconciliation, financial discrepancy resolution, and payment processing through QuickBooks and TimeSolv.\n\nPerform daily and monthly bank reconciliations to ensure accuracy between financial transactions and internal accounting records. Prepare financial reports for firm leadership covering cash balances, outstanding receivables and payables, and revenue classifications.\n\nServe as a point of contact for client billing and vendor collections, maintain vendor ledgers, and assist with onboarding accounting staff. This role has provided practical experience in financial operations, reporting, working capital management, and organizational financial accountability."
+      "dates": "June 2025 – Present",
+      "description": "Manage end-to-end accounts payable and receivable operations, processing vendor payments and firm deposits by check, ACH, and credit card. Resolve discrepancies and apply invoices and payments in QuickBooks and TimeSolv.\n\nPerform daily and monthly bank reconciliations to maintain accuracy between bank activity and internal ledgers. Prepare and present weekly shareholder reports on accounts payable, accounts receivable, cash balances, and revenue classifications.\n\nMaintain vendor ledgers, serve as a point of contact for client billing and vendor collections, produce payment verification letters, and assist with onboarding part-time accounting staff."
     },
     {
       "title": "Accounting Clerk",
       "organization": "Sprott Newsom Quattlebaum & Messenger, P.C.",
       "location": "Houston, Texas",
       "dates": "July 2024 – June 2025",
-      "description": "Supported daily accounting operations by processing firm expenses, vendor bills, and client invoices using QuickBooks and TimeSolv.\n\nReconciled vendor accounts, investigated financial discrepancies, assisted with accounts payable reporting, and coordinated invoice follow-ups.\n\nDeveloped a practical foundation in accounting systems, financial recordkeeping, internal controls, and professional financial operations before progressing into the Accounts Payable Specialist position."
+      "description": "Processed firm expenses, vendor bills, and client invoices in QuickBooks and TimeSolv, supporting daily accounts payable operations. Reconciled vendor accounts, investigated discrepancies, assisted with accounts payable reporting, and coordinated invoice follow-ups. This role provided the foundation for my progression to Accounts Payable Specialist."
     }
   ],
   "leadershipOrganization": "Sigma Nu Fraternity",
   "leadershipChapter": "Zeta Chi Chapter · University of Houston",
-  "statistics": [
-    {
-      "value": 560,
-      "label": "Miles in 48 hours",
-      "context": "2025 Trek for Troops · team ride"
-    },
-    {
-      "value": 100000,
-      "prefix": "$",
-      "suffix": "+",
-      "label": "Chapter budget allocations overseen",
-      "context": "Sigma Nu · leadership responsibility"
-    },
-    {
-      "value": 33000,
-      "prefix": "$",
-      "suffix": "+",
-      "label": "Raised for Wounded Warrior Project across the first three years",
-      "context": "Trek for Troops · team fundraising"
-    }
-  ],
+  "statistics": [],
   "skillsEvidence": {
     "Leadership & Operations": {
       "type": "Applied leadership",
@@ -69,8 +60,28 @@
       ],
       "links": [
         {
-          "href": "/leadership/",
-          "label": "Chapter leadership"
+          "label": "Chapter President",
+          "href": "/leadership/#chapter-president"
+        },
+        {
+          "label": "Chapter Treasurer",
+          "href": "/leadership/#chapter-treasurer"
+        },
+        {
+          "label": "Archegos Award",
+          "href": "/leadership/#archegos-award-for-chapter-excellence"
+        },
+        {
+          "label": "Recruitment",
+          "href": "/leadership/#recruitment-and-organizational-growth"
+        },
+        {
+          "label": "College of Chapters",
+          "href": "/leadership/#college-of-chapters"
+        },
+        {
+          "label": "Philanthropy",
+          "href": "/leadership/#philanthropy-and-community-impact"
         }
       ]
     },
@@ -108,6 +119,12 @@
       "type": "Self-taught and academic",
       "projects": [
         "secondhand-market-analytics"
+      ],
+      "links": [
+        {
+          "label": "Entrepreneurship Certificate",
+          "href": "/experience/#honors"
+        }
       ]
     },
     "Creative Production": {
@@ -201,6 +218,22 @@
         "rei-switzerland",
         "business-ethics"
       ]
+    }
+  ],
+  "headshot": {
+    "src": "/media/profile/formal-portrait.webp",
+    "alt": "Iban Christensen in a navy suit and white shirt.",
+    "caption": "Iban Christensen in a navy suit and white shirt.",
+    "width": 1290,
+    "height": 1567
+  },
+  "honors": [
+    {
+      "title": "Sigma Nu Educational Foundation Scholarship Recipient",
+      "dates": "Fall 2023 through Spring 2026"
+    },
+    {
+      "title": "Entrepreneurship Certificate"
     }
   ]
 }

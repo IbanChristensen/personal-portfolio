@@ -2,22 +2,13 @@
 
 ## Trek for Troops
 
-Trek for Troops is a long-distance philanthropic cycling initiative that brings fraternity members together to raise awareness and funds for the Wounded Warrior Project.
+Trek for Troops is a long-distance philanthropic cycling initiative that I created and helped lead, bringing fraternity members together to raise awareness and funds for the Wounded Warrior Project.
 
-Through my involvement, I have helped develop and expand an initiative that combines endurance, teamwork, fundraising, logistical planning, and community engagement.
+The initiative combines endurance cycling, teamwork, fundraising, logistical planning, sponsorship development, community engagement, and organizational collaboration.
 
-The project has required coordinating transportation, cycling routes, rider rotations, safety procedures, fundraising campaigns, interchapter partnerships, and media production.
+Responsibilities have included coordinating transportation, cycling routes, rider rotations, safety planning, fundraising campaigns, interchapter partnerships, sponsorship relationships, and promotional efforts.
 
-Our journeys have included:
-
-- 2023 — Baylor University: Approximately 200 miles.
-- 2024 — Texas Christian University: Approximately 290 miles.
-- 2025 — Oklahoma State University: 560 miles in 48 hours.
-- 2026 — Texas State University: A collaborative 200-mile Veterans Day ride.
-
-The initiative demonstrates how a shared purpose can bring individuals and organizations together to accomplish something greater than what they could achieve independently.
-
-**Skills demonstrated:** Leadership, project management, fundraising, logistics, relationship building, marketing, and risk management.
+Over time, the initiative developed from an individual chapter's philanthropic effort into a collaborative tradition involving multiple Sigma Nu chapters and universities.
 
 ## BeReading — Founder & Product Developer
 

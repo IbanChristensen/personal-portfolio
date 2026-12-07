@@ -13,7 +13,7 @@ const { values: options } = parseArgs({ options: {
 const dev = options.dev;
 const env = loadEnv(dev ? 'development' : 'production', root, '');
 rmSync(staging, { recursive: true, force: true });
-const { inputs, indexable, routes, siteUrl, base, aliases } = generate(staging, env);
+const { inputs, indexable, routes, siteUrl, base, aliases, reviewMedia } = generate(staging, env);
 
 const rewriteRoutes = server => {
   server.middlewares.use((req, res, next) => {
@@ -76,6 +76,7 @@ if (dev) {
       writeFileSync(file, html);
     }
   }
+  for (const path of reviewMedia) rmSync(`${output}${path}`, { force: true });
   writeFileSync(`${output}/.nojekyll`, '');
   writeFileSync(`${output}/robots.txt`, indexable ? `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
   writeFileSync(`${output}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${siteUrl ? routes.filter(path => !aliases.includes(path)).map(path => `<url><loc>${escape(siteUrl + path)}</loc></url>`).join('') : ''}</urlset>\n`);

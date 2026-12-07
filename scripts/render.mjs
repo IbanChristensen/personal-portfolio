@@ -9,6 +9,7 @@ const md = value => marked.parse(value.trim());
 const withoutTitle = value => value.replace(/^# [^\n]+\s*/, '');
 const slugify = value => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
 const image = (asset, eager = false) => `<img src="${escape(asset.src)}" alt="${escape(asset.alt)}" ${asset.srcset ? `srcset="${escape(asset.srcset)}" sizes="(max-width: 760px) 100vw, 75vw"` : ''} ${asset.width && asset.height ? `width="${Number(asset.width)}" height="${Number(asset.height)}"` : ''} loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
+const photoCredit = asset => asset?.source ? `<figcaption class="photo-credit">${escape(asset.caption)} <a href="${escape(asset.source)}">Source</a> · <a href="${escape(asset.licenseUrl)}">${escape(asset.license)}</a></figcaption>` : '';
 const assetLink = asset => `<a class="outline" href="${escape(asset.href)}"${asset.download ? ' download' : ''}>${escape(asset.label)}</a>`;
 const projectGroup = project => project.academic ? '/academic-projects/' : '/projects/';
 const projectUrl = project => `${projectGroup(project)}${project.slug}/`;
@@ -30,14 +31,25 @@ const visual = project => `
     ${project.hero ? image(project.hero) : `<div class="art-grid" aria-hidden="true"></div><span class="art-mark" aria-hidden="true">${escape(project.mark)}</span>`}
   </div>`;
 
-const gallery = assets => (assets?.length ? `<section class="case-gallery" aria-label="Project media">
-  ${assets.map(asset => `<figure>${asset.type === 'video'
-    ? `<video controls playsinline preload="none" src="${escape(asset.src)}" ${asset.poster ? `poster="${escape(asset.poster)}"` : ''}>${asset.captions ? `<track kind="captions" src="${escape(asset.captions)}" srclang="en" label="English">` : ''}</video>`
-    : image(asset)}${asset.caption ? `<figcaption>${escape(asset.caption)}</figcaption>` : ''}</figure>`).join('')}
-  </section>` : '');
+const gallery = (assets, label = 'Project media') => {
+  if (!assets?.length) return '';
+  const multiple = assets.length > 1;
+  return `<section class="media-gallery" data-gallery aria-label="${escape(label)}">
+    ${multiple ? '<div class="gallery-controls" hidden><button type="button" data-step="-1" aria-label="Previous photo">‹</button><output aria-live="polite"></output><button type="button" data-step="1" aria-label="Next photo">›</button></div>' : ''}
+    <div class="gallery-track" ${multiple ? 'tabindex="0" aria-label="Gallery slides"' : ''}>
+    ${assets.map(asset => `<figure>${asset.type === 'video'
+      ? `<video controls playsinline preload="none" src="${escape(asset.src)}" ${asset.poster ? `poster="${escape(asset.poster)}"` : ''}>${asset.captions ? `<track kind="captions" src="${escape(asset.captions)}" srclang="en" label="English">` : ''}</video>`
+      : `<a class="gallery-image" href="${escape(asset.src)}" aria-label="Expand photo: ${escape(asset.alt)}">${image(asset)}</a>`}
+      ${asset.caption ? `<figcaption>${escape(asset.caption)}</figcaption>` : ''}</figure>`).join('')}
+    </div></section>`;
+};
 
 export function generate(directory, env = {}) {
   const site = JSON.parse(read('site.json'));
+  const phase = JSON.parse(read('phase-3.json'));
+  const galleries = JSON.parse(read('galleries.json'));
+  const galleryFor = (key, label) => gallery(galleries[key]?.filter(asset => !publicRelease || !asset.reviewOnly), label);
+
   const files = ['about', 'leadership', 'projects', 'skills', 'strengths', 'development', 'future'];
   const copy = Object.fromEntries(files.map(file => [file, sections(read(`${file}.md`))]));
   const projects = JSON.parse(read('case-studies/projects.json')).map(project => {
@@ -82,7 +94,7 @@ export function generate(directory, env = {}) {
   const footer = `<footer class="footer"><span>${escape(site.name)} <span class="footer-divider">/</span> ${escape(site.location)}</span>
     <div class="footer-links">${[...site.contact, ...(site.resume ? [{ ...site.resume, download: true }] : [])].map(assetLink).join('')}<a href="#main">Back to top</a></div></footer>`;
   const page = ({ title, description, path = '/', active = path, sharingImage, body, isHome = false, redirect }) => {
-    const sharingAsset = sharingImage ?? site.socialImage ?? site.hero?.src;
+    const sharingAsset = sharingImage ?? site.socialImage ?? site.headshot?.src ?? site.hero?.src;
     const canonical = siteUrl ? `${siteUrl}${redirect ?? path}` : '';
     const next = nav.findIndex(([,url]) => url === path);
     const nextPage = nav[(next + 1) % nav.length];
@@ -130,27 +142,22 @@ ${footer}
     ${(item.links ?? []).map(assetLink).join('')}
     </div></article>`).join('');
 
-  const renderedStatistics = site.statistics.filter(stat => stat.verified === true);
-  const statistics = renderedStatistics.length ? `<section class="impact" aria-labelledby="impact-title">
-    <div class="wrap"><div class="impact-heading"><h2 id="impact-title">Accomplishments in numbers</h2></div>
-    <div class="metrics">${renderedStatistics.map(stat => {
-      const formatted = `${stat.prefix ?? ''}${new Intl.NumberFormat('en-US').format(stat.value)}${stat.suffix ?? ''}`;
-      return `<div class="metric"><strong class="metric-number"><span class="sr-only">${escape(formatted)}</span><span aria-hidden="true" data-count="${Number(stat.value)}" data-prefix="${escape(stat.prefix)}" data-suffix="${escape(stat.suffix)}">${escape(formatted)}</span></strong><span>${escape(stat.label)}</span><small>${escape(stat.context)}</small></div>`;
-    }).join('')}</div></div></section>` : '';
   const home = `
     <section class="hero" id="home" aria-labelledby="hero-title">
       ${site.hero?.src ? `<img class="hero-image" src="${escape(site.hero.src)}" alt="" ${site.hero.srcset ? `srcset="${escape(site.hero.srcset)}" sizes="100vw"` : ''} fetchpriority="high" decoding="async">` : ''}
       <div class="hero-shade"></div>
       <div class="hero-inner wrap">
+        <div class="hero-copy">
         <p class="eyebrow hero-kicker">${escape(site.name)}</p>
         <h1 id="hero-title">${escape(site.headline)}</h1>
         <p class="hero-intro">${escape(site.introduction)}</p>
         <div class="hero-actions"><a class="button primary" href="/projects/">Explore my work</a></div>
+        </div>${site.headshot ? `<figure class="hero-portrait">${image(site.headshot, true)}</figure>` : ''}
       </div>
       <div class="hero-foot wrap"><span>${escape(site.location)}</span>${site.hero?.credit ? `<span>${escape(site.hero.credit)}</span>` : ''}</div>
     </section>
     <section class="section about wrap" id="about" aria-label="About Iban Christensen">
-      ${site.headshot ? image(site.headshot) : ''}<div class="prose">${md(copy.about.introduction)}${gallery(site.profileMedia)}</div>
+      <div class="prose">${md(copy.about.introduction)}${gallery(site.profileMedia)}</div>
     </section>
     <section class="section strengths" aria-labelledby="strengths-title"><div class="wrap">
       <div class="section-heading"><p class="eyebrow">CliftonStrengths</p><h2 id="strengths-title">How I think <em>&amp; work.</em></h2></div>
@@ -161,6 +168,10 @@ ${footer}
     </section>
     <section class="section future" aria-labelledby="future-title"><div class="wrap split"><div class="section-heading"><p class="eyebrow">Future direction</p><h2 id="future-title">Looking <em>ahead.</em></h2></div><div class="prose">${md(copy.future.introduction)}</div></div></section>
 `;
+  const interests = `<section class="section wrap split personal-interests" aria-labelledby="interests-title">
+    <div class="section-heading"><h2 id="interests-title">Beyond the <em>classroom.</em></h2><div class="prose">${md(phase.interests)}</div></div>
+    ${galleryFor('about/backpacking', 'Backpacking photos')}
+  </section>`;
   const listing = (items, title, filters = false) => `
     <section class="section projects portfolio-list" aria-labelledby="projects-title">
       <div class="wrap"><div class="project-heading"><div class="section-heading"><h1 id="projects-title">${escape(title)}</h1></div>
@@ -185,7 +196,9 @@ ${footer}
       <h1>Education &amp; Experience</h1>
       <section class="record-section" aria-labelledby="education-title">
         <h2 id="education-title">Education</h2>
-        ${timeline(site.education)}
+        <div class="education-feature"><div>${timeline(site.education)}</div>
+        ${site.education[0]?.image ? `<figure class="education-photo">${image(site.education[0].image)}${photoCredit(site.education[0].image)}</figure>` : ''}</div>
+        <div class="honors" id="honors"><h3>Honors &amp; Awards</h3><ul>${site.honors.map(item => `<li><strong>${escape(item.title)}</strong>${item.dates ? ` <span>· ${escape(item.dates)}</span>` : ''}</li>`).join('')}</ul></div>
         <h3 class="coursework-title">Relevant coursework</h3>
         <div class="course-grid">${site.coursework.map(group => `<article><h4>${escape(group.title)}</h4>
           <ul>${group.courses.map(course => `<li>${escape(course)}</li>`).join('')}</ul>
@@ -196,16 +209,51 @@ ${footer}
         ${timeline(site.experience)}
       </section>
     </section>`;
+  const leadershipMedia = {
+    'Chapter President': 'leadership/president',
+    'Archegos Award for Chapter Excellence': 'leadership/awards',
+    'Recruitment and Organizational Growth': 'leadership/recruitment',
+    'College of Chapters': 'leadership/development'
+  };
   const leadership = `
     <section class="wrap section inner-page leadership-page">
       <div class="section-heading"><h1>Leadership</h1><p class="section-note">${escape(site.leadershipOrganization)} · ${escape(site.leadershipChapter)}</p></div>
-      ${copy.leadership.entries.map(entry => `<article class="record-section split"><h2>${escape(entry.title)}</h2><div class="prose">${md(entry.body)}
-        ${entry.title === 'Philanthropy' ? `<p>The team rides in support of the Wounded Warrior Project.</p><a class="outline" href="/projects/trek-for-troops/">Explore Trek for Troops</a>` : ''}
-        </div></article>`).join('')}
-      ${gallery(site.leadershipMedia)}
-    </section>${statistics}`;
+      ${copy.leadership.entries.map(entry => {
+        const award = entry.title === 'Archegos Award for Chapter Excellence';
+        const paragraphs = award && !publicRelease && phase.awardPending ? entry.body + '\n\n' + phase.awardPending : entry.body;
+        return `<article class="record-section leadership-feature ${award ? 'award-feature' : ''}" id="${slugify(entry.title)}">
+          <div><h2>${escape(entry.title)}</h2><div class="prose">${md(paragraphs)}
+            ${award && !publicRelease && phase.awardPending ? '<p class="review-note">Consecutive IFC distinction and award years pending confirmation.</p>' : ''}
+          </div></div>${galleryFor(leadershipMedia[entry.title], entry.title + ' photos')}
+        </article>`;
+      }).join('')}
+      <section class="record-section giving" id="philanthropy-and-community-impact">
+        <h2>Philanthropy &amp; Community Impact</h2>
+        ${phase.initiatives.filter(item => !publicRelease || !item.reviewOnly).map(item => `<article class="leadership-feature">
+          <div><h3>${escape(item.title)}</h3><div class="prose">${md(item.body)}${item.href ? `<a class="outline" href="${escape(item.href)}">Explore Trek for Troops</a>` : ''}
+          ${item.reviewOnly ? '<p class="review-note">Initiative details and photo association pending confirmation.</p>' : ''}</div></div>
+          ${item.href ? `<a href="${escape(item.href)}" class="trek-preview">${image(projectsBySlug.get('trek-for-troops').hero)}</a>` : galleryFor(item.gallery, item.title + ' photos')}
+        </article>`).join('')}
+      </section>
+    </section>`;
+  const rideHistory = `<section class="section wrap ride-history" data-ride-history aria-labelledby="rides-title">
+    <div class="section-heading"><h2 id="rides-title">Trek for Troops rides</h2></div>
+    <div class="ride-tabs" role="group" aria-label="Ride year" hidden>${phase.rides.map(ride => `<button type="button" data-year="${ride.year}" aria-controls="ride-${ride.year}" aria-pressed="false">${ride.year}</button>`).join('')}</div>
+    ${phase.rides.map(ride => `<article class="ride-panel leadership-feature" data-ride="${ride.year}" id="ride-${ride.year}" aria-labelledby="destination-${ride.year}">
+      <div><p class="eyebrow">${ride.year}</p><h3 id="destination-${ride.year}">${escape(ride.destination)}</h3>
+      <p class="ride-distance">${escape(ride.distance)} · ${escape(ride.occasion)}</p><div class="prose">${md(ride.body)}</div></div>
+      ${galleryFor('projects/trek-for-troops/' + ride.year, ride.year + ' Trek photos') || '<p class="section-note">Ride photos will be added when available.</p>'}
+    </article>`).join('')}
+    <div class="general-ride-gallery"><h3>Trek for Troops photo archive</h3><p>Ride years for these photographs are still being confirmed.</p>${galleryFor('projects/trek-for-troops/general', 'Trek photo archive')}</div>
+  </section>`;
+  const impact = phase.impact;
+  const amount = `${impact.prefix}${new Intl.NumberFormat('en-US').format(impact.value)}${impact.suffix}`;
+  const trekImpact = `<section class="impact trek-impact"><div class="wrap">
+    <strong class="metric-number"><span class="sr-only">${escape(amount)}</span><span aria-hidden="true" data-count="${impact.value}" data-prefix="${escape(impact.prefix)}" data-suffix="${escape(impact.suffix)}">${escape(amount)}</span></strong>
+    <div><h2>${escape(impact.label)}</h2><p>${escape(impact.context)}</p></div>
+  </div></section>`;
   const pages = new Map([
-    ['/', page({ title: `${site.name} — Portfolio`, description: site.description, isHome: true, body: home })]
+    ['/', page({ title: `${site.name} — Portfolio`, description: site.description, isHome: true, body: home + interests })]
   ]);
   const mainPages = [
     ['/experience/', 'Education & Experience', 'Finance education, energy coursework, and accounting experience.', experience],
@@ -219,17 +267,6 @@ ${footer}
   }
   for (const project of projects) {
     const trek = project.slug === 'trek-for-troops';
-    let body = project.body;
-    let rides = '';
-    if (trek) {
-      const pattern = /Our journeys have included:\s*\n((?:- .+\n?)+)/;
-      const rideSource = body.match(pattern);
-      if (rideSource) {
-        const rideList = rideSource[1].trim().split('\n').map(line => line.replace(/^- /, ''));
-        rides = `<section class="case-rides"><h2>Trek for Troops rides</h2><p>Team milestones from the project account. Route distances are approximate where indicated.</p><ol>${rideList.map(ride => `<li>${escape(ride)}</li>`).join('')}</ol></section>`;
-        body = body.replace(pattern, '');
-      }
-    }
     const facts = project.course ? [{label: 'Course', value: project.course}, {label: 'Term', value: project.status}] : project.highlights;
     const highlights = facts?.length ? `<dl class="case-facts">${facts.map(item =>
       `<div><dt>${escape(item.label)}</dt><dd>${escape(item.value)}</dd></div>`).join('')}</dl>` : '';
@@ -244,11 +281,12 @@ ${footer}
       body: `<section class="case-top"><div class="wrap"><a class="back-link" href="${projectGroup(project)}">${project.academic ? 'Academic Projects' : 'Projects &amp; Ventures'}</a>
         <p class="eyebrow">${escape(project.category)} · ${escape(project.status)}</p>
         <h1>${escape(project.title)}</h1><p class="case-subtitle">${escape(project.subtitle)}</p>
-        ${visual(project)}
+        <figure class="case-cover">${visual(project)}${photoCredit(project.hero)}</figure>
         ${highlights}
       </div></section>
       <div class="section wrap case-body"><div class="section-heading"><p class="eyebrow">Case study</p><h2>${escape(project.overviewTitle ?? 'Overview')}</h2>${project.fullTitle !== project.title ? `<p class="section-note">${escape(project.fullTitle)}</p>` : ''}</div>
-      <div class="prose">${md(body)}${rides}${diagram}${gallery(project.media)}<div class="evidence-links">${(project.links ?? []).map(assetLink).join('')}</div></div></div>
+      <div class="prose">${md(project.body)}${diagram}${gallery(project.media)}<div class="evidence-links">${(project.links ?? []).map(assetLink).join('')}</div></div></div>
+      ${trek ? trekImpact + rideHistory : ''}
       ${project.related?.length ? `<section class="wrap related"><h2>Related projects</h2><div class="evidence-links">${linksFor(project.related)}</div></section>` : ''}`
     }));
   }
@@ -270,5 +308,5 @@ ${footer}
     writeFileSync(file, html);
     inputs[slugify(path.replace(/^\//, '')) || 'home'] = file;
   }
-  return { inputs, aliases: Object.keys(aliases), base, routes: [...pages.keys()].filter(path => path !== '/404/'), siteUrl, indexable };
+  return { inputs, reviewMedia: publicRelease ? Object.values(galleries).flat().filter(asset => asset.reviewOnly).map(asset => asset.src) : [], aliases: Object.keys(aliases), base, routes: [...pages.keys()].filter(path => path !== '/404/'), siteUrl, indexable };
 }

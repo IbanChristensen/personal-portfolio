@@ -20,7 +20,14 @@
     ],
     "related": [
       "digital-storytelling"
-    ]
+    ],
+    "hero": {
+      "src": "/media/projects/trek-for-troops/2025/uh-osu-group.webp",
+      "alt": "University of Houston and Oklahoma State Sigma Nu chapters together during Trek for Troops 2025.",
+      "caption": "University of Houston and Oklahoma State Sigma Nu chapters together during Trek for Troops 2025.",
+      "width": 1920,
+      "height": 1280
+    }
   },
   {
     "slug": "bereading",
@@ -51,7 +58,17 @@
     },
     "related": [
       "secondhand-market-analytics"
-    ]
+    ],
+    "hero": {
+      "src": "/media/projects/bereading/editorial-cover.webp",
+      "alt": "Shelves filled with books",
+      "caption": "Stock photo illustrating reading.",
+      "width": 1200,
+      "height": 704,
+      "source": "https://images.unsplash.com/photo-1507842217343-583bb7270b66",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
   },
   {
     "slug": "secondhand-market-analytics",
@@ -64,7 +81,17 @@
     "related": [
       "bereading",
       "argentina-energy"
-    ]
+    ],
+    "hero": {
+      "src": "/media/projects/secondhand-market-analytics/editorial-cover.webp",
+      "alt": "Camera body and interchangeable lenses",
+      "caption": "Stock photo illustrating a secondhand product category.",
+      "width": 800,
+      "height": 1000,
+      "source": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
   },
   {
     "slug": "digital-storytelling",
@@ -77,7 +104,17 @@
     "mark": "DS",
     "related": [
       "trek-for-troops"
-    ]
+    ],
+    "hero": {
+      "src": "/media/projects/digital-storytelling/editorial-cover.webp",
+      "alt": "Film clapperboard held outdoors",
+      "caption": "Stock photo illustrating video production.",
+      "width": 1200,
+      "height": 811,
+      "source": "https://images.unsplash.com/photo-1485846234645-a62644f84728",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
   },
   {
     "slug": "argentina-energy",
@@ -89,7 +126,17 @@
     "subtitle": "A study of Argentina’s energy resources, infrastructure, trade, and policy.",
     "visual": "energy",
     "mark": "AR",
-    "academic": true
+    "academic": true,
+    "hero": {
+      "src": "/media/academic-projects/argentina-energy/editorial-cover.webp",
+      "alt": "Power transmission towers at sunset",
+      "caption": "Stock photo illustrating electricity infrastructure.",
+      "width": 1200,
+      "height": 800,
+      "source": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
   },
   {
     "slug": "rei-switzerland",
@@ -101,7 +148,17 @@
     "subtitle": "A university investment pitch evaluating Switzerland as a potential expansion market.",
     "visual": "reading",
     "mark": "REI",
-    "academic": true
+    "academic": true,
+    "hero": {
+      "src": "/media/academic-projects/rei-switzerland/editorial-cover.webp",
+      "alt": "Matterhorn from the Domhütte in Switzerland",
+      "caption": "Matterhorn from the Domhütte · chil and Zacharie Grossen · resized and converted to WebP.",
+      "width": 1200,
+      "height": 800,
+      "source": "https://commons.wikimedia.org/wiki/File:Matterhorn_from_Domh%C3%BCtte_-_2.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    }
   },
   {
     "slug": "phillips-66",
@@ -113,7 +170,17 @@
     "subtitle": "How energy companies evaluate, retain, and transfer risk.",
     "visual": "resale",
     "mark": "66",
-    "academic": true
+    "academic": true,
+    "hero": {
+      "src": "/media/academic-projects/phillips-66/editorial-cover.webp",
+      "alt": "Industrial processing facility",
+      "caption": "Stock photo illustrating energy infrastructure. Facility shown is illustrative.",
+      "width": 1200,
+      "height": 800,
+      "source": "https://images.unsplash.com/photo-1516937941344-00b4e0337589",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
   },
   {
     "slug": "business-ethics",
@@ -125,6 +192,16 @@
     "subtitle": "A hypothetical case on conflicts of interest and nonpublic business information.",
     "visual": "media",
     "mark": "CE",
-    "academic": true
+    "academic": true,
+    "hero": {
+      "src": "/media/academic-projects/business-ethics/editorial-cover.webp",
+      "alt": "People reviewing papers beside laptops",
+      "caption": "Stock photo illustrating a workplace discussion.",
+      "width": 1200,
+      "height": 801,
+      "source": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40",
+      "license": "Unsplash License",
+      "licenseUrl": "https://unsplash.com/license"
+    }
   }
 ]

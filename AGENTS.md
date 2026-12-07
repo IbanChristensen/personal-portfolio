@@ -10,3 +10,4 @@
 - Review the publication checklist before public changes. Keep source résumés, contact information awaiting approval, client information, credentials, and raw media out of Git. Never publish publicly without user approval.
 - Confirm repository and working tree before Git work. Use descriptive commits and preserve existing user changes. Keep BeReading and other repositories outside this work.
 - Preserve the six-page navigation and case-study grouping. Add a legacy route when moving a published project. Validate both the root build and the GitHub Pages repository prefix. Keep the deployment workflow manual.
+- Use `content/galleries.json` for sorted, captioned WebP image and video entries. Strip EXIF and XMP without re-encoding supplied WebP where possible. Keep doubtful event associations marked for review and preserve full image framing.

@@ -10,3 +10,7 @@
 - [ ] Approve the canonical domain and social card. Enable indexing with `ALLOW_INDEXING=true` only when the production version is approved for discovery. Check robots.txt, sitemap, social previews, and optional Search Console verification.
 - [ ] Reconcile the latest résumé with the education and work dates. Verify coursework, team fundraising and chapter budget attribution, and review academic materials for confidential information.
 - [ ] Verify all main pages and both case-study groups at the live Pages prefix after approval, including legacy redirects and the removed route.
+- [ ] Confirm Archegos Award years and consecutive IFC distinction, recruitment class size, and President and Treasurer term dates if needed.
+- [ ] Confirm the donation drive partner, timing, details, and photo association. Resolve the aerial photo and nine unassigned Trek photos. Keep provisional content out of the public source until approved.
+- [ ] Verify annual distances and durations and the 2026 fundraising amount. Keep $55,000+ attributed to the 2023–2025 teams collectively.
+- [ ] Check the September résumé against current information. Approve the public-safe PDF and contact links individually.
