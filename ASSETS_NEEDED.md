@@ -34,6 +34,6 @@ Formats and dimensions are recommendations for optimized web exports. Keep origi
 | `public-risk-overview.pdf` | `academic-projects/phillips-66/` | Phillips 66 | Letter or landscape slides | PDF | Approved public summary only | Optional |
 | `ethics-case-excerpt.pdf` | `academic-projects/business-ethics/` | Corporate Ethics | Portrait, US Letter | PDF | Approved redacted excerpt | Optional |
 
-The Phase 3 release adds 36 supplied photographs plus eight credited exterior and editorial images. See [the full asset inventory](PHOTO_INVENTORY.md) for captions and event assignments. The two provisional supplied photos remain in the local review branch. Outstanding additions include confirmed 2026 Trek photographs and video, verified route maps, event documentation, and the approved résumé PDF.
+The Phase 3 release adds 36 supplied photographs plus eight credited exterior and editorial images. See [the full asset inventory](PHOTO_INVENTORY.md) for captions and event assignments. The two provisional supplied photos remain in the local review branch. Outstanding additions include additional 2026 Trek photographs and video, verified route maps, event documentation, and the approved résumé PDF.
 
 The Education page uses the credited Cullen Building photo. Each case study has a supplied or editorial cover with a source and license link where applicable. The BeReading cover is illustrative pending approved screenshots.

@@ -22,3 +22,11 @@ Split the homepage into six static routes and organized case studies under ventu
 Integrated 38 supplied photographs with lossless metadata removal. Built a reusable scroll-snap gallery and modal viewer, independent Trek galleries for each ride, expanded leadership and philanthropic evidence, and prepared a separate one-page résumé draft. Phase 3 is held on a local review branch.
 
 The release adds a licensed UH Cullen Building photograph and seven editorial project covers. The private Phase 3 branch preserves the provisional assets, while public history starts with a clean release snapshot.
+
+## About, education, and Trek corrections
+
+Compared the pre-Phase 2, Phase 2, and Phase 3 About sections. Restored the original split editorial layout with a standalone heading and body-size biography. The portrait remains alongside the homepage introduction, and the existing reveal motion and navigation are retained.
+
+Added the GEM Finance specialization explanation and linked to UH Bauer’s official program page. The coursework now uses seven categories, emphasizes energy and finance, and links relevant courses directly to their case studies. The supplied Supply Chain Fundamentals and Commercial Property labels replace their earlier variants.
+
+Expanded the first two Trek chapters and added subtitles and a skills summary. The existing archive display order confirmed the seven Texas State and two Baylor assignments. The TCU and Oklahoma State galleries are unchanged.

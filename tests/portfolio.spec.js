@@ -30,16 +30,16 @@ for (const [name, width, height] of [['desktop', 1440, 900], ['mobile', 390, 844
     page.on('response', response => { if (response.status() >= 400) failures.push(response.url()); });
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await mkdir('artifacts/phase-3', { recursive: true });
+    await mkdir('artifacts/about-education-trek', { recursive: true });
     for (const [label, path, heading = label] of nav) {
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1, name: heading })).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-      await capture(page, `artifacts/phase-3/${name}-${path.split('/')[1] || 'home'}.png`);
+      await capture(page, `artifacts/about-education-trek/${name}-${path.split('/')[1] || 'home'}.png`);
     }
     await page.goto('/projects/trek-for-troops/');
-    await capture(page, `artifacts/phase-3/${name}-trek.png`);
+    await capture(page, `artifacts/about-education-trek/${name}-trek.png`);
     expect(failures).toEqual([]);
   });
 }
@@ -66,13 +66,24 @@ test('primary navigation, next links, history and refresh', async ({ page }) => 
 test('short About page and visible professional progression', async ({ page }) => {
   await page.goto('/');
   const sections = await page.locator('main h2').allTextContents();
-  expect(sections).toEqual(['How I think & work.', 'What I’m learning.', 'Looking ahead.', 'Beyond the classroom.']);
+  expect(sections).toEqual(['About me.', 'How I think & work.', 'What I’m learning.', 'Beyond the classroom.', 'Looking ahead.']);
+  const bio = page.locator('#about .prose p').first();
+  expect(await bio.evaluate(element => parseFloat(getComputedStyle(element).fontSize))).toBeLessThan(20);
+  await expect(page.locator('.hero-portrait img')).toBeVisible();
   await page.goto('/experience/');
   const headings = await page.locator('main h2').allTextContents();
   expect(headings).toEqual(['Education', 'Professional experience']);
   await expect(page.getByText(/Perform daily and monthly bank reconciliations/)).toBeVisible();
   await expect(page.getByText(/supporting daily accounts payable operations/)).toBeVisible();
-  await expect(page.getByText(/Global Energy Management \(GEM\) Track/)).toBeVisible();
+  await expect(page.locator('.gem-summary')).toContainText('a specialized finance curriculum');
+  await expect(page.getByRole('link', { name: 'Explore the GEM Track at UH Bauer' })).toHaveAttribute('href', 'https://www.bauer.uh.edu/departments/finance/undergraduate-certificates/global-energy/');
+  const courses = await page.locator('.course-grid li').evaluateAll(items => items.map(item => item.firstChild.textContent.trim()));
+  expect(courses).toHaveLength(24);
+  expect(new Set(courses).size).toBe(courses.length);
+  await expect(page.locator('.course-priority')).toHaveCount(2);
+  for (const link of await page.locator('.course-evidence').all()) {
+    expect(await link.getAttribute('href')).toMatch(/^\/academic-projects\//);
+  }
   await expect(page.getByText('GPA: 3.55')).toBeVisible();
 });
 
@@ -192,10 +203,10 @@ test('all published manifest photos have unique working image URLs and captions'
   }
 });
 
-test('Trek years switch independent galleries and preserve the general archive', async ({ page }) => {
+test('Trek years switch independent galleries and show the corrected photo assignments', async ({ page }) => {
   await page.goto('/projects/trek-for-troops/');
   await expect(page.getByText('First three rides · 2023–2025')).toBeVisible();
-  for (const [year, place, photos] of [[2023, 'Baylor University', 1], [2024, 'Texas Christian University', 2], [2025, 'Oklahoma State University', 7], [2026, 'Texas State University', 0]]) {
+  for (const [year, place, photos] of [[2023, 'Baylor University', 3], [2024, 'Texas Christian University', 2], [2025, 'Oklahoma State University', 7], [2026, 'Texas State University', 7]]) {
     const button = page.getByRole('button', { name: String(year), exact: true });
     await button.click();
     await expect(button).toHaveAttribute('aria-pressed', 'true');
@@ -208,7 +219,14 @@ test('Trek years switch independent galleries and preserve the general archive',
       await expect(visible.locator('output')).toHaveText(`2 / ${photos}`);
     }
   }
-  await expect(page.getByRole('region', { name: 'Trek photo archive' }).locator('img')).toHaveCount(9);
+  const gallery = year => page.locator(`[data-ride="${year}"]`);
+  const files = year => gallery(year).locator('img').evaluateAll(images => images.map(img => img.src.split('/').at(-1)));
+  expect(await files(2023)).toEqual(['baylor-stadium-arrival.webp', 'roadside-team.webp', 'nighttime-team.webp']);
+  expect(await files(2026)).toEqual(['01-open-road.webp', '02-roadside-team.webp', '03-three-riders.webp', '04-rider-and-support-vehicle.webp', '05-rider-front-view.webp', '06-chapter-group.webp', '07-team-on-road.webp']);
+  await expect(gallery(2023)).toContainText('Where It All Began');
+  await expect(gallery(2024)).toContainText('Building a Tradition');
+  await expect(page.getByRole('heading', { name: 'Skills behind the rides' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Trek for Troops photo archive' })).toHaveCount(0);
 });
 
 test('gallery buttons, arrow keys, full-screen viewing, Escape and focus restore', async ({ page }) => {

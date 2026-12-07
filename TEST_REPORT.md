@@ -48,3 +48,7 @@ All 12 Chromium tests passed again after the migration. A release build for the 
 ### Phase 3 public release
 
 All 17 Chromium tests passed after adding the Cullen Building photo and seven editorial covers. The GitHub Pages build resolved every image URL under the repository prefix. The public commit contains 36 supplied and eight sourced photographs. The two provisional photographs and résumé draft remain outside public history.
+
+### Targeted About, education, and Trek revision
+
+The production and review builds succeeded. All 17 Chromium tests passed, and four focused layout and content tests passed again after shortening the biography to remove a repeated introduction. Reviewed desktop and mobile screenshots of the restored About layout and education section and captured the Texas State ride gallery. The tests verify that all 24 course entries are unique, the first two categories are emphasized, the official GEM link is present, and the year selector shows the expected captions, subtitled histories, and photo counts. SHA-256 comparison confirmed all 44 original WebPs were preserved byte-for-byte. All generated page and image links resolved under the GitHub Pages prefix. The revision is for private review.

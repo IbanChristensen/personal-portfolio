@@ -1,69 +1,4 @@
 {
-  "projects/trek-for-troops/general": [
-    {
-      "src": "/media/projects/trek-for-troops/general/01-open-road.webp",
-      "alt": "Open road.",
-      "caption": "Open road.",
-      "width": 1350,
-      "height": 1800
-    },
-    {
-      "src": "/media/projects/trek-for-troops/general/02-roadside-team.webp",
-      "alt": "Roadside team.",
-      "caption": "Roadside team.",
-      "width": 1800,
-      "height": 1200
-    },
-    {
-      "src": "/media/projects/trek-for-troops/general/03-three-riders.webp",
-      "alt": "Three riders.",
-      "caption": "Three riders.",
-      "width": 1800,
-      "height": 1200
-    },
-    {
-      "src": "/media/projects/trek-for-troops/general/04-rider-and-support-vehicle.webp",
-      "alt": "Rider and support vehicle.",
-      "caption": "Rider and support vehicle.",
-      "width": 1800,
-      "height": 1200
-    },
-    {
-      "src": "/media/projects/trek-for-troops/general/05-rider-front-view.webp",
-      "alt": "Rider front view.",
-      "caption": "Rider front view.",
-      "width": 1800,
-      "height": 1200
-    },
-    {
-      "src": "/media/projects/trek-for-troops/general/06-chapter-group.webp",
-      "alt": "Chapter group.",
-      "caption": "Chapter group.",
-      "width": 1800,
-      "height": 1200
-    },
-    {
-      "src": "/media/projects/trek-for-troops/general/07-team-on-road.webp",
-      "alt": "Team on road.",
-      "caption": "Team on road.",
-      "width": 1800,
-      "height": 1200
-    },
-    {
-      "src": "/media/projects/trek-for-troops/general/roadside-team.webp",
-      "alt": "Team with bicycle, chapter flag and support truck.",
-      "caption": "Team with bicycle, chapter flag and support truck.",
-      "width": 1500,
-      "height": 2000
-    },
-    {
-      "src": "/media/projects/trek-for-troops/general/nighttime-team.webp",
-      "alt": "Team with Sigma Nu flags and bicycle at night.",
-      "caption": "Team with Sigma Nu flags and bicycle at night.",
-      "width": 2000,
-      "height": 1500
-    }
-  ],
   "philanthropy/ms150": [
     {
       "src": "/media/philanthropy/ms150/01-finish-line-banner.webp",
@@ -149,6 +84,20 @@
       "caption": "Team outside Baylor University’s McLane Stadium.",
       "width": 1500,
       "height": 2000
+    },
+    {
+      "src": "/media/projects/trek-for-troops/2023/roadside-team.webp",
+      "alt": "Team with a bicycle, chapter flag, and support truck during the 2023 Baylor ride.",
+      "caption": "Team with a bicycle, chapter flag, and support truck during the 2023 Baylor ride.",
+      "width": 1500,
+      "height": 2000
+    },
+    {
+      "src": "/media/projects/trek-for-troops/2023/nighttime-team.webp",
+      "alt": "Team with Sigma Nu flags and a bicycle at night during the 2023 Baylor ride.",
+      "caption": "Team with Sigma Nu flags and a bicycle at night during the 2023 Baylor ride.",
+      "width": 2000,
+      "height": 1500
     }
   ],
   "leadership/awards": [
@@ -273,6 +222,57 @@
       "caption": "Cyclist and support vehicle on the open road.",
       "width": 1920,
       "height": 1280
+    }
+  ],
+  "projects/trek-for-troops/2026": [
+    {
+      "src": "/media/projects/trek-for-troops/2026/01-open-road.webp",
+      "alt": "The open road during the 2026 Trek for Troops ride to Texas State.",
+      "caption": "The open road during the 2026 Trek for Troops ride to Texas State.",
+      "width": 1350,
+      "height": 1800
+    },
+    {
+      "src": "/media/projects/trek-for-troops/2026/02-roadside-team.webp",
+      "alt": "Team gathered at the roadside during the 2026 Texas State ride.",
+      "caption": "Team gathered at the roadside during the 2026 Texas State ride.",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "src": "/media/projects/trek-for-troops/2026/03-three-riders.webp",
+      "alt": "Three cyclists on the road during the 2026 Texas State ride.",
+      "caption": "Three cyclists on the road during the 2026 Texas State ride.",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "src": "/media/projects/trek-for-troops/2026/04-rider-and-support-vehicle.webp",
+      "alt": "Cyclist and support vehicle during the 2026 Texas State ride.",
+      "caption": "Cyclist and support vehicle during the 2026 Texas State ride.",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "src": "/media/projects/trek-for-troops/2026/05-rider-front-view.webp",
+      "alt": "Front view of a cyclist during the 2026 Texas State ride.",
+      "caption": "Front view of a cyclist during the 2026 Texas State ride.",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "src": "/media/projects/trek-for-troops/2026/06-chapter-group.webp",
+      "alt": "Chapter group during the 2026 Texas State ride.",
+      "caption": "Chapter group during the 2026 Texas State ride.",
+      "width": 1800,
+      "height": 1200
+    },
+    {
+      "src": "/media/projects/trek-for-troops/2026/07-team-on-road.webp",
+      "alt": "Team members cycling together during the 2026 Texas State ride.",
+      "caption": "Team members cycling together during the 2026 Texas State ride.",
+      "width": 1800,
+      "height": 1200
     }
   ]
 }

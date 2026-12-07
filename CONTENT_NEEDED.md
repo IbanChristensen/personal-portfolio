@@ -8,7 +8,7 @@ Review this document before the first public release. Record confirmations or co
 | Education | Confirm degree completion or expected December 2026 graduation and exact course names. The GEM track and separately confirmed minor are included. |
 | Professional experience | Check whether the September 2026 role and date ranges still reflect current circumstances. Keep client details and firm financial information private. |
 | Leadership | Confirm exact President and Treasurer term dates if needed, Archegos Award years and consecutive IFC distinction, and actual record-setting pledge class size. Confirm permissions for group photographs. |
-| Trek for Troops | Verify annual distances and durations, association of the 2023 aerial photo, years of the nine archive photos, and final 2026 fundraising. The résumé supports $55,000+ in collective fundraising across 2023–2025. |
+| Trek for Troops | Verify annual distances and durations, association of the 2023 aerial photo, and final 2026 fundraising. The résumé supports $55,000+ in collective fundraising across 2023–2025. |
 | Community donation drive | Confirm partner, timing, initiative details, and association of the food-and-water photo. |
 | BeReading | Confirm current product stage, approved screenshots, demo and public product links. Verify which functionality is present and which features are proposed. |
 | Secondhand Market Analytics | Add a sanitized example, public methodology, and any evidenced outcomes approved for public use. No revenue or profit figures are included. |

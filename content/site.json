@@ -30,6 +30,10 @@
         "source": "https://commons.wikimedia.org/wiki/File:Ezekiel_W._Cullen_building_3.jpg",
         "license": "CC BY-SA 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "gem": {
+        "description": "The Global Energy Management (GEM) Track is a specialized finance curriculum focused on the business and financial aspects of the energy industry. It combines traditional finance education with energy economics, commodity markets, corporate risk management, insurance, and energy industry analysis. The program develops an understanding of how energy companies operate, allocate capital, manage financial and operational risks, and navigate global energy markets.",
+        "url": "https://www.bauer.uh.edu/departments/finance/undergraduate-certificates/global-energy/"
       }
     }
   ],
@@ -162,62 +166,71 @@
   },
   "coursework": [
     {
-      "title": "Energy and Risk Management",
+      "title": "Energy & Risk Management",
       "courses": [
+        "Economics of Energy",
+        "Energy & Sustainability",
         "Energy Insurance and Risk Management",
-        "Energy and Sustainability"
+        "Commercial Property (Insurance & Risk Management)"
       ],
-      "projects": [
-        "phillips-66",
-        "argentina-energy"
-      ]
+      "courseProjects": {
+        "Energy & Sustainability": "argentina-energy",
+        "Energy Insurance and Risk Management": "phillips-66"
+      }
     },
     {
-      "title": "Finance and Investments",
+      "title": "Finance & Investment",
       "courses": [
+        "Investment Management",
         "Corporate Finance",
         "Derivatives I: Options",
         "Principles of Financial Management"
       ]
     },
     {
-      "title": "Real Estate",
+      "title": "Economics",
       "courses": [
-        "Commercial Property"
-      ]
-    },
-    {
-      "title": "Economics and Analytics",
-      "courses": [
+        "Principles of Microeconomics",
+        "Principles of Macroeconomics",
         "Intermediate Microeconomics",
-        "Statistical Analysis for Business Applications",
-        "Calculus III"
+        "Intermediate Macroeconomics",
+        "Introduction to Economics"
       ]
     },
     {
-      "title": "Entrepreneurship and Management",
+      "title": "Quantitative Analysis & Accounting",
+      "courses": [
+        "Statistical Analysis for Business Applications",
+        "Calculus III",
+        "Principles of Managerial Accounting"
+      ]
+    },
+    {
+      "title": "Entrepreneurship & Management",
       "courses": [
         "Corporate Entrepreneurship",
+        "Principles of Management",
         "Introduction to Organizational Behavior and Management"
       ]
     },
     {
-      "title": "Business Operations",
+      "title": "Marketing & Sales",
       "courses": [
-        "Supply Chain Management",
-        "Introduction to Marketing"
+        "Introduction to Marketing",
+        "Professional Selling"
       ]
     },
     {
-      "title": "International Business and Law",
+      "title": "Business Operations & Strategy",
       "courses": [
+        "Supply Chain Fundamentals",
         "Global Environment of Business",
         "Business Law and Ethics"
       ],
-      "projects": [
-        "rei-switzerland",
-        "business-ethics"
-      ]
+      "courseProjects": {
+        "Global Environment of Business": "rei-switzerland",
+        "Business Law and Ethics": "business-ethics"
+      }
     }
   ],
   "headshot": {

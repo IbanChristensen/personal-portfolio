@@ -13,28 +13,32 @@
       "destination": "Baylor University",
       "distance": "Approximately 200 miles",
       "occasion": "Approximately 18 hours",
-      "body": "The inaugural ride established the foundation for an annual philanthropic tradition. Organizing the original ride brought members together around a shared purpose and laid the groundwork for future fundraising."
+      "body": "The inaugural Trek for Troops began with an idea I developed to combine my passion for cycling with an opportunity to bring our fraternity together around a meaningful cause.\n\nTurning that inspiration into reality was arguably the most challenging part of developing the initiative. Without an established framework or previous experience organizing an event of this scale, we had to figure out how to coordinate riders, plan routes, organize transportation, raise funds, and convince members to buy into an unfamiliar concept.\n\nOur team set off from the University of Houston toward Baylor University, completing approximately 200 miles of relay cycling in 18 hours in support of the Wounded Warrior Project.\n\nWhile subsequent rides would become longer and more complex, the inaugural ride represented the greatest challenge in turning an idea into action. Its success demonstrated what our organization could accomplish through collective effort and established the foundation for what would become an annual philanthropic tradition.",
+      "subtitle": "Where It All Began"
     },
     {
       "year": 2024,
       "destination": "Texas Christian University",
       "distance": "Approximately 290 miles",
       "occasion": "Approximately 48 hours",
-      "body": "The second ride expanded the initiative through longer distances, sponsorship development, fundraising and more complex logistical coordination."
+      "body": "Following the success of the inaugural Trek for Troops, we returned in 2024 with the objective of expanding the initiative and building upon what we had learned the previous year.\n\nThe destination was Texas Christian University in Fort Worth, requiring a significantly longer journey and more extensive logistical coordination.\n\nWith experience from the Baylor ride, we were able to approach the initiative with a stronger understanding of route planning, fundraising, rider coordination, transportation, and organizational responsibilities. We also expanded our sponsorship efforts, engaging businesses and supporters to help advance our philanthropic mission.\n\nThe second Trek for Troops demonstrated that the original ride was more than a one-time event. It had the potential to become a sustainable tradition that future generations of chapter members could continue developing.\n\nThis experience strengthened my understanding of how to scale an initiative, build upon previous successes, develop external relationships, and turn an initial concept into a lasting organizational commitment.",
+      "subtitle": "Building a Tradition"
     },
     {
       "year": 2025,
       "destination": "Oklahoma State University",
       "distance": "560 miles",
       "occasion": "Approximately 48 hours",
-      "body": "The 2025 Trek for Troops marked a significant expansion of our philanthropic cycling initiative.\n\nOur team completed a 560-mile relay from the University of Houston to Oklahoma State University in approximately 48 hours, bringing together members of Sigma Nu from both universities in support of the Wounded Warrior Project.\n\nA major accomplishment of this year's initiative was expanding the project beyond our own chapter through collaboration with Oklahoma State's Sigma Nu chapter.\n\nThe journey required extensive logistical planning, rider coordination, transportation management, fundraising, communication, and interchapter collaboration.\n\nBy establishing relationships with another chapter and working toward a shared objective, we demonstrated how a student-led initiative could grow into a collaborative philanthropic tradition extending beyond a single university."
+      "body": "The 2025 Trek for Troops marked a significant expansion of our philanthropic cycling initiative.\n\nOur team completed a 560-mile relay from the University of Houston to Oklahoma State University in approximately 48 hours, bringing together members of Sigma Nu from both universities in support of the Wounded Warrior Project.\n\nA major accomplishment of this year's initiative was expanding the project beyond our own chapter through collaboration with Oklahoma State's Sigma Nu chapter.\n\nThe journey required extensive logistical planning, rider coordination, transportation management, fundraising, communication, and interchapter collaboration.\n\nBy establishing relationships with another chapter and working toward a shared objective, we demonstrated how a student-led initiative could grow into a collaborative philanthropic tradition extending beyond a single university.",
+      "subtitle": "Beyond Our Own Chapter"
     },
     {
       "year": 2026,
       "destination": "Texas State University",
       "distance": "Approximately 200 miles",
       "occasion": "Veterans Day",
-      "body": "The Zeta Chi Chapter at the University of Houston and the Eta Tau Chapter at Texas State University collaborated on a Veterans Day ride. The partnership continued the tradition of interchapter cooperation in support of wounded veterans."
+      "body": "On Veterans Day, members of the Zeta Chi Chapter at the University of Houston and the Eta Tau Chapter at Texas State University collaborated on an approximately 200-mile ride in support of the Wounded Warrior Project.\n\nThe ride continued the shift toward a shared philanthropic tradition. Both chapters and their participating members contributed to carrying the initiative forward.",
+      "subtitle": "Continuing the Mission Together"
     }
   ],
   "initiatives": [
@@ -53,5 +57,18 @@
       "gallery": "philanthropy/habitat",
       "body": "Volunteered with Houston Habitat for Humanity through its 2025 Women Build initiative, contributing to community efforts to provide safe and affordable housing.\n\nWorking alongside fellow volunteers and fraternity members, I participated in hands-on community service supporting Habitat for Humanity's mission of building strength, stability, and self-reliance through housing.\n\nThe experience reinforced the importance of teamwork, community involvement, and contributing time and effort toward meaningful local causes."
     }
+  ],
+  "trekSkills": [
+    "Initiative",
+    "Leadership",
+    "Project management",
+    "Fundraising",
+    "Sponsorship development",
+    "Logistics",
+    "Strategic planning",
+    "Organizational development",
+    "Relationship building",
+    "Scaling an initiative",
+    "Interchapter collaboration"
   ]
 }

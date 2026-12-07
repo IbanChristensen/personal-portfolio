@@ -44,7 +44,6 @@ section[id] { scroll-margin-top: 5.5rem; }
 .prose ul, .prose ol { padding-left: 1.3rem; }
 .prose li + li { margin-top: .35rem; }
 .prose h2 { margin-top: 2rem; margin-bottom: .85rem; font-size: 2.55rem; color: var(--ink); }
-.about .prose p:first-child { font: 400 clamp(1.75rem, 2.7vw, 2.65rem)/1.12 var(--serif); color: var(--ink); }
 .sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip:focus { position: fixed; top: .5rem; left: .5rem; z-index: 10; background: var(--paper); color: var(--ink); padding: .75rem; }
 .header { position: fixed; inset: 0 0 auto; z-index: 5; background: #171d17; color: #f7f5e9; border-bottom: 1px solid #ffffff24; }
@@ -259,10 +258,6 @@ main { flex: 1; }
 .nav a[aria-current="page"] { color: var(--lime); text-decoration: underline; text-underline-offset: .55em; }
 .home .hero { min-height: min(42rem, 82svh); }
 .home .hero h1 { max-width: 12ch; font-size: clamp(4.35rem, 9vw, 9rem); line-height: .84; text-wrap: balance; }
-.home .about { display: flex; justify-content: center; padding-block: clamp(2.25rem, 5vw, 5rem); }
-.home .about .prose { max-width: 66ch; }
-.home .about > img { width: min(26%, 13rem); align-self: start; object-fit: cover; aspect-ratio: 4/5; }
-.home .about .prose p:first-child { font-size: clamp(1.55rem, 2.35vw, 2.25rem); }
 .home .section:not(.about) { padding-block: clamp(3.1rem, 6vw, 6rem); }
 .home .development-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.35rem; }
 .home .development-list h3 { font-size: clamp(1.55rem, 2.1vw, 2.15rem); }
@@ -309,8 +304,6 @@ main { flex: 1; }
 }
 @media (max-width: 520px) {
   .home .development-list, .course-grid { grid-template-columns: minmax(0, 1fr); }
-  .home .about { flex-direction: column; }
-  .home .about > img { width: min(100%, 13rem); }
   .footer-links { justify-content: flex-end; }
 }
 
@@ -409,3 +402,16 @@ main { flex: 1; }
 .portfolio-list .project-art:not(.art-trek) img { object-fit: cover; }
 .portfolio-list .art-resale img { object-position: center 38%; }
 @media (max-width: 760px) { .education-feature { grid-template-columns: minmax(0, 1fr); } }
+
+
+.home .about { padding-block: clamp(2.8rem, 6vw, 5.75rem); }
+.home .about .prose { max-width: 63ch; align-self: center; }
+.gem-summary { margin-top: 1rem; }
+.gem-summary a { font-size: .9rem; }
+.course-grid .course-priority { border-top: 2px solid #69764d; }
+.course-grid .course-priority h4 { font-size: 1.12rem; }
+.course-evidence { display: block; margin-bottom: .35rem; font-size: .875rem; }
+.ride-chapter { color: var(--muted); font: 400 clamp(1.45rem, 2.3vw, 2.2rem)/1.15 var(--serif); margin-bottom: .65rem; }
+.trek-skills { margin-top: 2.3rem; }
+.trek-skills h3 { font: 400 clamp(1.75rem, 3vw, 2.5rem)/1.15 var(--serif); }
+.trek-skills ul { display: flex; flex-wrap: wrap; gap: .35rem 1.15rem; color: var(--muted); padding-left: 1.1rem; }

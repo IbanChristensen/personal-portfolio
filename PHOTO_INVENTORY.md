@@ -31,16 +31,18 @@
 | `projects/trek-for-troops/2025/roadside-support.webp` | Roadside support and cycling equipment during the relay. |
 | `projects/trek-for-troops/2025/sunset-team.webp` | Cycling team gathered with the Sigma Nu flag at sunset. |
 | `projects/trek-for-troops/2025/uh-osu-group.webp` | University of Houston and Oklahoma State Sigma Nu chapters together during Trek for Troops 2025. |
-| `projects/trek-for-troops/general/01-open-road.webp` | Open road. Year unconfirmed. |
-| `projects/trek-for-troops/general/02-roadside-team.webp` | Roadside team. Year unconfirmed. |
-| `projects/trek-for-troops/general/03-three-riders.webp` | Three riders. Year unconfirmed. |
-| `projects/trek-for-troops/general/04-rider-and-support-vehicle.webp` | Rider and support vehicle. Year unconfirmed. |
-| `projects/trek-for-troops/general/05-rider-front-view.webp` | Rider front view. Year unconfirmed. |
-| `projects/trek-for-troops/general/06-chapter-group.webp` | Chapter group. Year unconfirmed. |
-| `projects/trek-for-troops/general/07-team-on-road.webp` | Team on road. Year unconfirmed. |
-| `projects/trek-for-troops/general/nighttime-team.webp` | Team with Sigma Nu flags and bicycle at night. Year unconfirmed. |
-| `projects/trek-for-troops/general/roadside-team.webp` | Team with bicycle, chapter flag and support truck. Year unconfirmed. |
+| `projects/trek-for-troops/2026/01-open-road.webp` | The open road during the 2026 Trek for Troops ride to Texas State. |
+| `projects/trek-for-troops/2026/02-roadside-team.webp` | Team gathered at the roadside during the 2026 Texas State ride. |
+| `projects/trek-for-troops/2026/03-three-riders.webp` | Three cyclists on the road during the 2026 Texas State ride. |
+| `projects/trek-for-troops/2026/04-rider-and-support-vehicle.webp` | Cyclist and support vehicle during the 2026 Texas State ride. |
+| `projects/trek-for-troops/2026/05-rider-front-view.webp` | Front view of a cyclist during the 2026 Texas State ride. |
+| `projects/trek-for-troops/2026/06-chapter-group.webp` | Chapter group during the 2026 Texas State ride. |
+| `projects/trek-for-troops/2026/07-team-on-road.webp` | Team members cycling together during the 2026 Texas State ride. |
+| `projects/trek-for-troops/2023/nighttime-team.webp` | Team with Sigma Nu flags and a bicycle at night during the 2023 Baylor ride. |
+| `projects/trek-for-troops/2023/roadside-team.webp` | Team with a bicycle, chapter flag, and support truck during the 2023 Baylor ride. |
 
 ## Editorial photographs
 
 The campus and project covers have source and license links in their published captions. The Trek cover uses supplied event photography.
+
+The former archive is assigned by its displayed order. Pictures 1–7 are the 2026 Texas State ride, and pictures 8–9 are the 2023 Baylor ride.

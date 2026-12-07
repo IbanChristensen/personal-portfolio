@@ -135,6 +135,9 @@ ${footer}
     <p class="timeline-date">${escape(item.dates)}</p><h3>${escape(item.title)}</h3>
     <div class="timeline-copy"><p class="org">${escape(item.organization)} <span>${escape(item.location)}</span></p>
     ${md(item.description)}
+    ${item.gem ? `<section class="gem-summary" aria-label="Global Energy Management specialization">
+      <p>${escape(item.gem.description)}</p><p><a href="${escape(item.gem.url)}">Explore the GEM Track at UH Bauer</a></p>
+    </section>` : ''}
     ${item.responsibilities?.length ? `<ul>${item.responsibilities.map(text => `<li>${escape(text)}</li>`).join('')}</ul>` : ''}
     ${item.achievements?.length ? `<ul>${item.achievements.map(text => `<li>${escape(text)}</li>`).join('')}</ul>` : ''}
     ${item.skills?.length ? `<p>${item.skills.map(escape).join(' · ')}</p>` : ''}
@@ -156,7 +159,8 @@ ${footer}
       </div>
       <div class="hero-foot wrap"><span>${escape(site.location)}</span>${site.hero?.credit ? `<span>${escape(site.hero.credit)}</span>` : ''}</div>
     </section>
-    <section class="section about wrap" id="about" aria-label="About Iban Christensen">
+    <section class="section about wrap" id="about" aria-labelledby="about-title">
+      <div class="section-heading"><h2 id="about-title">About <em>me.</em></h2></div>
       <div class="prose">${md(copy.about.introduction)}${gallery(site.profileMedia)}</div>
     </section>
     <section class="section strengths" aria-labelledby="strengths-title"><div class="wrap">
@@ -166,12 +170,15 @@ ${footer}
     <section class="section development wrap split" aria-labelledby="development-title"><div class="section-heading"><h2 id="development-title">What I’m <em>learning.</em></h2></div>
       <div class="development-list">${copy.development.entries.map(entry => `<article><h3>${escape(entry.title)}</h3><div class="prose">${md(entry.body)}</div><div class="evidence-links">${linksFor(site.developmentEvidence[entry.title])}</div></article>`).join('')}</div>
     </section>
-    <section class="section future" aria-labelledby="future-title"><div class="wrap split"><div class="section-heading"><p class="eyebrow">Future direction</p><h2 id="future-title">Looking <em>ahead.</em></h2></div><div class="prose">${md(copy.future.introduction)}</div></div></section>
+
 `;
   const interests = `<section class="section wrap split personal-interests" aria-labelledby="interests-title">
     <div class="section-heading"><h2 id="interests-title">Beyond the <em>classroom.</em></h2><div class="prose">${md(phase.interests)}</div></div>
     ${galleryFor('about/backpacking', 'Backpacking photos')}
   </section>`;
+  const future = `
+    <section class="section future" aria-labelledby="future-title"><div class="wrap split"><div class="section-heading"><p class="eyebrow">Future direction</p><h2 id="future-title">Looking <em>ahead.</em></h2></div><div class="prose">${md(copy.future.introduction)}</div></div></section>
+`;
   const listing = (items, title, filters = false) => `
     <section class="section projects portfolio-list" aria-labelledby="projects-title">
       <div class="wrap"><div class="project-heading"><div class="section-heading"><h1 id="projects-title">${escape(title)}</h1></div>
@@ -200,9 +207,11 @@ ${footer}
         ${site.education[0]?.image ? `<figure class="education-photo">${image(site.education[0].image)}${photoCredit(site.education[0].image)}</figure>` : ''}</div>
         <div class="honors" id="honors"><h3>Honors &amp; Awards</h3><ul>${site.honors.map(item => `<li><strong>${escape(item.title)}</strong>${item.dates ? ` <span>· ${escape(item.dates)}</span>` : ''}</li>`).join('')}</ul></div>
         <h3 class="coursework-title">Relevant coursework</h3>
-        <div class="course-grid">${site.coursework.map(group => `<article><h4>${escape(group.title)}</h4>
-          <ul>${group.courses.map(course => `<li>${escape(course)}</li>`).join('')}</ul>
-          <div class="evidence-links">${linksFor(group.projects)}</div></article>`).join('')}</div>
+        <div class="course-grid">${site.coursework.map((group, index) => `<article${index < 2 ? ' class="course-priority"' : ''}><h4>${escape(group.title)}</h4>
+          <ul>${group.courses.map(course => {
+            const project = projectsBySlug.get(group.courseProjects?.[course]);
+            return `<li>${escape(course)}${project ? `<a class="course-evidence" href="${projectUrl(project)}">${escape(project.title)}</a>` : ''}</li>`;
+          }).join('')}</ul></article>`).join('')}</div>
       </section>
       <section class="record-section" id="professional-experience" aria-labelledby="work-title">
         <h2 id="work-title">Professional experience</h2>
@@ -241,10 +250,12 @@ ${footer}
     <div class="ride-tabs" role="group" aria-label="Ride year" hidden>${phase.rides.map(ride => `<button type="button" data-year="${ride.year}" aria-controls="ride-${ride.year}" aria-pressed="false">${ride.year}</button>`).join('')}</div>
     ${phase.rides.map(ride => `<article class="ride-panel leadership-feature" data-ride="${ride.year}" id="ride-${ride.year}" aria-labelledby="destination-${ride.year}">
       <div><p class="eyebrow">${ride.year}</p><h3 id="destination-${ride.year}">${escape(ride.destination)}</h3>
-      <p class="ride-distance">${escape(ride.distance)} · ${escape(ride.occasion)}</p><div class="prose">${md(ride.body)}</div></div>
+      <p class="ride-chapter">${escape(ride.subtitle)}</p><p class="ride-distance">${escape(ride.distance)} · ${escape(ride.occasion)}</p><div class="prose">${md(ride.body)}</div></div>
       ${galleryFor('projects/trek-for-troops/' + ride.year, ride.year + ' Trek photos') || '<p class="section-note">Ride photos will be added when available.</p>'}
     </article>`).join('')}
-    <div class="general-ride-gallery"><h3>Trek for Troops photo archive</h3><p>Ride years for these photographs are still being confirmed.</p>${galleryFor('projects/trek-for-troops/general', 'Trek photo archive')}</div>
+    <section class="trek-skills" aria-labelledby="trek-skills-title"><h3 id="trek-skills-title">Skills behind the rides</h3>
+      <ul>${phase.trekSkills.map(skill => `<li>${escape(skill)}</li>`).join('')}</ul>
+    </section>
   </section>`;
   const impact = phase.impact;
   const amount = `${impact.prefix}${new Intl.NumberFormat('en-US').format(impact.value)}${impact.suffix}`;
@@ -253,7 +264,7 @@ ${footer}
     <div><h2>${escape(impact.label)}</h2><p>${escape(impact.context)}</p></div>
   </div></section>`;
   const pages = new Map([
-    ['/', page({ title: `${site.name} — Portfolio`, description: site.description, isHome: true, body: home + interests })]
+    ['/', page({ title: `${site.name} — Portfolio`, description: site.description, isHome: true, body: home + interests + future })]
   ]);
   const mainPages = [
     ['/experience/', 'Education & Experience', 'Finance education, energy coursework, and accounting experience.', experience],
