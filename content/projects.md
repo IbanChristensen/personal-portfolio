@@ -43,7 +43,7 @@ The project has allowed me to turn an initial concept into a functioning web app
 
 **Skills demonstrated:** Product development, AI-assisted programming, entrepreneurship, UX design, software testing, and systems thinking.
 
-## Resale Intelligence & Automation
+## Secondhand Market Analytics
 
 Status: Ongoing experimentation
 
@@ -70,15 +70,3 @@ I have also experimented with AI-assisted video production workflows, automated 
 I am continuing to develop my understanding of cinematography, drone photography, composition, color grading, sound design, and visual storytelling.
 
 **Skills demonstrated:** Creative direction, media production, video editing, digital communication, and AI-assisted workflows.
-
-## Argentina — Energy Market & Economic Analysis
-
-Conducted an analytical study of Argentina's energy sector, examining the economic, political, environmental, and technological factors influencing its development.
-
-The research explored Argentina's primary energy and electricity generation mixes, natural resources, energy infrastructure, international trade relationships, energy security, and emerging development opportunities.
-
-Particular attention was given to the country's natural gas and petroleum resources, renewable energy potential, infrastructure constraints, and evolving energy policies.
-
-The project strengthened my ability to evaluate complex industries, interpret quantitative information, assess economic policy, and communicate research findings.
-
-**Skills demonstrated:** Economic analysis, industry research, quantitative reasoning, critical thinking, and analytical writing.

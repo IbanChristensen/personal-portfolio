@@ -1,34 +1,73 @@
 # Skills
 
-## Leadership and Operations
+## Leadership & Operations
 
-- Team leadership and delegation
-- Project management and logistics
-- Fundraising and relationship building
-- Risk management
+- Organizational management
+- Strategic planning
+- Budgeting
+- Team leadership
+- Logistics
+- Fundraising
+- Project management
 
-## Finance and Research
+## Finance & Accounting
 
-- Budgeting and resource allocation
-- Accounts payable and receivable
-- Bank and vendor reconciliations
-- Financial analysis, reporting, and market research
-- QuickBooks, TimeSolv, and Microsoft Excel
+- Accounts payable
+- Accounts receivable
+- Bank reconciliation
+- Financial reporting
+- Financial analysis
+- QuickBooks
+- TimeSolv
+- Microsoft Excel
+- Microsoft Office
 
-## Product Development and Technology
+## Energy & Risk Management
 
-- User experience and interface design
-- AI-assisted programming and automation
-- Software testing and debugging
-- Version control and deployment
+- Energy market analysis
+- Oil and gas industry research
+- Corporate risk assessment
+- Insurance concepts
+- Energy economics
+
+## Research & Analytics
+
+- Economic analysis
+- Investment risk assessment
+- Market research
+- Statistical analysis
+- Industry research
+- Quantitative reasoning
+
+## Product Development
+
+- AI-assisted software development
+- Product design
+- User experience design
+- Product strategy
+- GitHub and version control
+- Software testing
+- Automation
+
+## Business & Entrepreneurship
+
+- Opportunity identification
+- Business development
+- Product valuation
+- Market analysis
+- Business process improvement
+- Entrepreneurial experimentation
 
 ## Creative Production
 
-- Photography and videography
-- Video editing and digital storytelling
-- AI-assisted media production
+- Photography
+- Videography
+- Drone cinematography
+- Video editing
+- Creative direction
+- Digital storytelling
 
 ## Languages
 
-- Spanish (advanced)
-- Portuguese (intermediate)
+- English
+- Fluent Spanish

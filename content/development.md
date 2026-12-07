@@ -1,25 +1,25 @@
-# Continuous Development
+# What I’m Learning
 
-I approach skill development through experimentation, independent learning, and practical application. Rather than limiting my education to formal coursework, I seek opportunities to develop new abilities by working on real projects.
+## Finance and energy markets
 
-## Software and Product Development
+In the Global Energy Management track, I’m studying how energy markets work and how investment, infrastructure, and policy influence supply. I applied this in my Argentina energy analysis.
 
-I am continuing to develop my understanding of software architecture, databases, application design, and product management through the development of BeReading.
+## Oil and gas industry operations
 
-## Artificial Intelligence and Automation
+I’m learning how operators assess and manage financial and operational risk through Energy Insurance and Risk Management coursework and the Phillips 66 case study.
 
-I am exploring how AI tools and automated systems can improve business operations, research, software development, and personal productivity.
+## Artificial intelligence and automation
 
-## Entrepreneurship and Business Development
+I’m testing where AI can help with software development and where automation could reduce manual work in secondhand-market research.
 
-I am developing my ability to identify market opportunities, validate business concepts, understand customer needs, and create sustainable business models through independent ventures.
+## Software and product development
 
-## Finance and Investment Analysis
+Building BeReading gives me practice with product design, data modeling, and software testing.
 
-I am expanding my understanding of financial markets, business valuation, real estate, and economic trends through academic coursework and independent research.
+## Entrepreneurship and business development
 
-## Creative Media Production
+I’m developing my approach to evaluating opportunities through BeReading and comparing acquisition costs and resale pricing in secondhand markets.
 
-I am developing my photography, cinematography, drone operation, and video editing abilities through hands-on projects and experimentation.
+## Creative media production
 
-My approach is centered on learning by doing, evaluating results, and continuously refining my methods.
+I’m developing my cinematography, drone operation, and editing skills through practical photo and video projects.

@@ -1,7 +1,7 @@
 {
   "name": "Iban Christensen",
-  "headline": "Finance. Technology. Entrepreneurship.",
-  "introduction": "University of Houston finance student exploring how ideas become products, organizations grow, and teams create impact.",
+  "headline": "Curiosity into Practice",
+  "introduction": "I’m a University of Houston finance student interested in energy markets, entrepreneurship, technology, leadership, and exploration. I learn by applying ideas to real projects.",
   "description": "Iban Christensen’s portfolio of finance, leadership, entrepreneurship, research, and creative projects.",
   "location": "Houston, Texas",
   "hero": {
@@ -16,10 +16,10 @@
   "education": [
     {
       "organization": "University of Houston",
-      "title": "BBA in Finance",
+      "title": "Bachelor of Business Administration in Finance",
       "location": "Houston, Texas",
-      "dates": "Expected December 2026",
-      "description": "Finance studies alongside coursework in entrepreneurship."
+      "dates": "Expected December 2026 · pending confirmation",
+      "description": "C. T. Bauer College of Business\n\nGlobal Energy Management (GEM) Track · Minor in Entrepreneurship"
     }
   ],
   "experience": [
@@ -27,36 +27,180 @@
       "title": "Accounts Payable Specialist",
       "organization": "Sprott Newsom Quattlebaum & Messenger, P.C.",
       "location": "Houston, Texas",
-      "dates": "June 2025 – present",
-      "description": "Manage accounts payable and receivable workflows, reconcile bank activity, and prepare regular financial reports."
+      "dates": "June 2025 – Present · pending confirmation",
+      "description": "Manage accounts payable and receivable operations within a law firm, including vendor payments, deposits, invoice reconciliation, financial discrepancy resolution, and payment processing through QuickBooks and TimeSolv.\n\nPerform daily and monthly bank reconciliations to ensure accuracy between financial transactions and internal accounting records. Prepare financial reports for firm leadership covering cash balances, outstanding receivables and payables, and revenue classifications.\n\nServe as a point of contact for client billing and vendor collections, maintain vendor ledgers, and assist with onboarding accounting staff. This role has provided practical experience in financial operations, reporting, working capital management, and organizational financial accountability."
     },
     {
       "title": "Accounting Clerk",
       "organization": "Sprott Newsom Quattlebaum & Messenger, P.C.",
       "location": "Houston, Texas",
       "dates": "July 2024 – June 2025",
-      "description": "Processed expenses and invoices, reconciled vendor accounts, and investigated discrepancies using QuickBooks and TimeSolv."
+      "description": "Supported daily accounting operations by processing firm expenses, vendor bills, and client invoices using QuickBooks and TimeSolv.\n\nReconciled vendor accounts, investigated financial discrepancies, assisted with accounts payable reporting, and coordinated invoice follow-ups.\n\nDeveloped a practical foundation in accounting systems, financial recordkeeping, internal controls, and professional financial operations before progressing into the Accounts Payable Specialist position."
     }
   ],
   "leadershipOrganization": "Sigma Nu Fraternity",
   "leadershipChapter": "Zeta Chi Chapter · University of Houston",
   "statistics": [
-    {"value": 55000, "prefix": "$", "suffix": "+", "label": "Raised for Wounded Warrior Project", "context": "Trek for Troops · collective fundraising"},
-    {"value": 560, "label": "Miles in 48 hours", "context": "2025 Trek for Troops · team ride"},
-    {"value": 100000, "prefix": "$", "suffix": "+", "label": "Chapter budget allocations overseen", "context": "Sigma Nu · leadership responsibility"}
+    {
+      "value": 560,
+      "label": "Miles in 48 hours",
+      "context": "2025 Trek for Troops · team ride"
+    },
+    {
+      "value": 100000,
+      "prefix": "$",
+      "suffix": "+",
+      "label": "Chapter budget allocations overseen",
+      "context": "Sigma Nu · leadership responsibility"
+    },
+    {
+      "value": 33000,
+      "prefix": "$",
+      "suffix": "+",
+      "label": "Raised for Wounded Warrior Project across the first three years",
+      "context": "Trek for Troops · team fundraising"
+    }
   ],
   "skillsEvidence": {
-    "Leadership and Operations": {"type": "Applied leadership", "projects": ["trek-for-troops"]},
-    "Finance and Research": {"type": "Professional and academic", "projects": ["argentina-energy", "resale"]},
-    "Product Development and Technology": {"type": "Self-taught and in development", "projects": ["bereading", "resale", "nfc-productivity"]},
-    "Creative Production": {"type": "Self-taught and applied", "projects": ["creative-media", "trek-for-troops"]},
-    "Languages": {"type": "Additional skills", "projects": []}
+    "Leadership & Operations": {
+      "type": "Applied leadership",
+      "projects": [
+        "trek-for-troops"
+      ],
+      "links": [
+        {
+          "href": "/leadership/",
+          "label": "Chapter leadership"
+        }
+      ]
+    },
+    "Finance & Accounting": {
+      "type": "Professional",
+      "projects": [],
+      "links": [
+        {
+          "href": "/experience/#professional-experience",
+          "label": "Professional experience"
+        }
+      ]
+    },
+    "Energy & Risk Management": {
+      "type": "Academic and developing",
+      "projects": [
+        "argentina-energy",
+        "phillips-66"
+      ]
+    },
+    "Research & Analytics": {
+      "type": "Academic and applied",
+      "projects": [
+        "rei-switzerland",
+        "argentina-energy"
+      ]
+    },
+    "Product Development": {
+      "type": "Self-taught and developing",
+      "projects": [
+        "bereading"
+      ]
+    },
+    "Business & Entrepreneurship": {
+      "type": "Self-taught and academic",
+      "projects": [
+        "secondhand-market-analytics"
+      ]
+    },
+    "Creative Production": {
+      "type": "Self-taught and developing",
+      "projects": [
+        "digital-storytelling"
+      ]
+    },
+    "Languages": {
+      "type": "Languages",
+      "projects": []
+    }
   },
   "developmentEvidence": {
-    "Software and Product Development": ["bereading"],
-    "Artificial Intelligence and Automation": ["resale", "bereading"],
-    "Entrepreneurship and Business Development": ["bereading", "resale"],
-    "Finance and Investment Analysis": ["argentina-energy", "resale"],
-    "Creative Media Production": ["creative-media"]
-  }
+    "Finance and energy markets": [
+      "argentina-energy"
+    ],
+    "Oil and gas industry operations": [
+      "phillips-66"
+    ],
+    "Artificial intelligence and automation": [
+      "secondhand-market-analytics",
+      "bereading"
+    ],
+    "Software and product development": [
+      "bereading"
+    ],
+    "Entrepreneurship and business development": [
+      "secondhand-market-analytics",
+      "bereading"
+    ],
+    "Creative media production": [
+      "digital-storytelling"
+    ]
+  },
+  "coursework": [
+    {
+      "title": "Energy and Risk Management",
+      "courses": [
+        "Energy Insurance and Risk Management",
+        "Energy and Sustainability"
+      ],
+      "projects": [
+        "phillips-66",
+        "argentina-energy"
+      ]
+    },
+    {
+      "title": "Finance and Investments",
+      "courses": [
+        "Corporate Finance",
+        "Derivatives I: Options",
+        "Principles of Financial Management"
+      ]
+    },
+    {
+      "title": "Real Estate",
+      "courses": [
+        "Commercial Property"
+      ]
+    },
+    {
+      "title": "Economics and Analytics",
+      "courses": [
+        "Intermediate Microeconomics",
+        "Statistical Analysis for Business Applications",
+        "Calculus III"
+      ]
+    },
+    {
+      "title": "Entrepreneurship and Management",
+      "courses": [
+        "Corporate Entrepreneurship",
+        "Introduction to Organizational Behavior and Management"
+      ]
+    },
+    {
+      "title": "Business Operations",
+      "courses": [
+        "Supply Chain Management",
+        "Introduction to Marketing"
+      ]
+    },
+    {
+      "title": "International Business and Law",
+      "courses": [
+        "Global Environment of Business",
+        "Business Law and Ethics"
+      ],
+      "projects": [
+        "rei-switzerland",
+        "business-ethics"
+      ]
+    }
+  ]
 }

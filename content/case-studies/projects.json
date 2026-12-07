@@ -9,10 +9,18 @@
     "visual": "trek",
     "mark": "TFT",
     "highlights": [
-      {"label": "Beneficiary", "value": "Wounded Warrior Project"},
-      {"label": "Focus", "value": "Cycling, fundraising, logistics"}
+      {
+        "label": "Beneficiary",
+        "value": "Wounded Warrior Project"
+      },
+      {
+        "label": "Focus",
+        "value": "Cycling, fundraising, logistics"
+      }
     ],
-    "related": ["creative-media"]
+    "related": [
+      "digital-storytelling"
+    ]
   },
   {
     "slug": "bereading",
@@ -24,27 +32,42 @@
     "visual": "reading",
     "mark": "Be",
     "highlights": [
-      {"label": "Role", "value": "Founder and product developer"},
-      {"label": "Focus", "value": "Reading habits and social accountability"}
+      {
+        "label": "Role",
+        "value": "Founder and product developer"
+      },
+      {
+        "label": "Focus",
+        "value": "Reading habits and social accountability"
+      }
     ],
     "illustration": {
-      "steps": ["Track a reading session", "Reflect on what you read", "Share progress"],
+      "steps": [
+        "Track a reading session",
+        "Reflect on what you read",
+        "Share progress"
+      ],
       "caption": "Illustration of the BeReading concept. Product screenshots are pending."
     },
-    "related": ["nfc-productivity", "resale"]
+    "related": [
+      "secondhand-market-analytics"
+    ]
   },
   {
-    "slug": "resale",
-    "sourceHeading": "Resale Intelligence & Automation",
+    "slug": "secondhand-market-analytics",
+    "sourceHeading": "Secondhand Market Analytics",
     "category": "Technology",
     "status": "Ongoing experiment",
     "subtitle": "A more systematic way to research and evaluate secondhand inventory.",
     "visual": "resale",
     "mark": "R",
-    "related": ["bereading", "argentina-energy"]
+    "related": [
+      "bereading",
+      "argentina-energy"
+    ]
   },
   {
-    "slug": "creative-media",
+    "slug": "digital-storytelling",
     "sourceHeading": "Photography, Videography & Digital Storytelling",
     "displayTitle": "Digital Storytelling",
     "category": "Creative Media",
@@ -52,32 +75,56 @@
     "subtitle": "Photography, filmmaking, and editing across events and outdoor experiences.",
     "visual": "media",
     "mark": "DS",
-    "related": ["trek-for-troops"]
+    "related": [
+      "trek-for-troops"
+    ]
   },
   {
     "slug": "argentina-energy",
-    "sourceHeading": "Argentina — Energy Market & Economic Analysis",
-    "displayTitle": "Argentina Energy Analysis",
-    "category": "Research",
-    "status": "Academic research",
+    "displayTitle": "Argentina Energy Market & Economic Analysis",
+    "category": "Academic research",
+    "status": "Fall 2026",
+    "course": "Energy & Sustainability",
+    "bodyFile": "argentina-energy.md",
     "subtitle": "A study of Argentina’s energy resources, infrastructure, trade, and policy.",
     "visual": "energy",
     "mark": "AR",
-    "highlights": [
-      {"label": "Sector", "value": "Energy and electricity"},
-      {"label": "Focus", "value": "Resources, infrastructure, policy"}
-    ],
-    "related": ["resale"]
+    "academic": true
   },
   {
-    "slug": "nfc-productivity",
-    "displayTitle": "NFC-Based Productivity System",
-    "category": "Technology",
-    "status": "Experimental concept",
-    "subtitle": "Exploring whether a physical tap can make a recurring digital routine easier to start.",
-    "bodyFile": "nfc-productivity.md",
-    "visual": "nfc",
-    "mark": "NFC",
-    "related": ["bereading"]
+    "slug": "rei-switzerland",
+    "displayTitle": "REI Market Entry Analysis — Switzerland",
+    "category": "Academic research",
+    "status": "Fall 2025",
+    "course": "Global Environment of Business",
+    "bodyFile": "rei-switzerland.md",
+    "subtitle": "A university investment pitch evaluating Switzerland as a potential expansion market.",
+    "visual": "reading",
+    "mark": "REI",
+    "academic": true
+  },
+  {
+    "slug": "phillips-66",
+    "displayTitle": "Phillips 66 — Energy Insurance & Risk Management",
+    "category": "Academic research",
+    "status": "Spring 2026",
+    "course": "Energy Insurance and Risk Management",
+    "bodyFile": "phillips-66.md",
+    "subtitle": "How energy companies evaluate, retain, and transfer risk.",
+    "visual": "resale",
+    "mark": "66",
+    "academic": true
+  },
+  {
+    "slug": "business-ethics",
+    "displayTitle": "Corporate Ethics & Confidentiality Case Study",
+    "category": "Academic research",
+    "status": "Spring 2026",
+    "course": "Business Law and Ethics",
+    "bodyFile": "business-ethics.md",
+    "subtitle": "A hypothetical case on conflicts of interest and nonpublic business information.",
+    "visual": "media",
+    "mark": "CE",
+    "academic": true
   }
 ]
