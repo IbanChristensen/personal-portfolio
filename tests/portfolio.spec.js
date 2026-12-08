@@ -113,7 +113,8 @@ test('both project indexes open every case study; cases load directly and share 
     expect((await page.goto(href)).status()).toBe(200);
     await expect(page.getByRole('contentinfo')).toContainText('Iban Christensen');
     await expect(page.getByRole('contentinfo').getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/ibanchristensen');
-    await expect(page.locator('footer a[download], footer a[href^="mailto:"]')).toHaveCount(0);
+    await expect(page.getByRole('contentinfo').getByRole('link', { name: 'Email', exact: true })).toHaveAttribute('href', 'mailto:ibanchristensen23@gmail.com');
+    await expect(page.locator('footer a[download]')).toHaveCount(0);
   }
   for (const [, path] of nav) {
     await page.goto(path);
@@ -122,6 +123,8 @@ test('both project indexes open every case study; cases load directly and share 
     await expect(footer.getByRole('heading', {name: "Let's Connect."})).toBeVisible();
     await expect(footer).toContainText('Houston, Texas');
     await expect(footer.getByRole('link', {name: 'GitHub', exact: true})).toHaveCount(0);
+    await expect(footer.getByRole('link', {name: 'Email', exact: true})).toHaveAttribute('href', 'mailto:ibanchristensen23@gmail.com');
+    await expect(footer.locator('a[download]')).toHaveCount(0);
     await expect(page.getByRole('contentinfo').getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/ibanchristensen');
   }
 });

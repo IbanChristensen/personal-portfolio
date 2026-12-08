@@ -12,6 +12,10 @@
       "label": "LinkedIn",
       "href": "https://www.linkedin.com/in/ibanchristensen",
       "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "href": "mailto:ibanchristensen23@gmail.com"
     }
   ],
   "resume": null,
