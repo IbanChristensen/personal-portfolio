@@ -93,8 +93,19 @@ export function generate(directory, env = {}) {
         </nav>
       </div>
     </header>`;
-  const footer = `<footer class="footer"><span>${escape(site.name)} <span class="footer-divider">/</span> ${escape(site.location)}</span>
-    <div class="footer-links">${[...site.contact, ...(site.resume ? [{ ...site.resume, download: true }] : [])].map(assetLink).join('')}<a href="#main">Back to top</a></div></footer>`;
+  const contactLinks = [...site.contact, ...(site.resume ? [{ ...site.resume, download: true }] : [])];
+  const footer = `<footer class="portfolio-footer">
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap split">
+        <div><h2 id="contact-title">${escape(site.contactHeading)}</h2>
+        <p class="contact-location">${escape(site.location)}</p></div>
+        <div class="prose"><p>${escape(site.contactText)}</p>
+          <div class="contact-actions">${contactLinks.map(link => `<a class="outline" href="${contentUrl(link.href)}"${link.download ? ' download' : ''}>${link.icon === 'linkedin' ? '<span class="linkedin-icon" aria-hidden="true">in</span>' : ''}${escape(link.label)}</a>`).join('')}</div>
+        </div>
+      </div>
+    </section>
+    <div class="footer"><span>${escape(site.name)}</span><a href="#main">Back to top</a></div>
+  </footer>`;
   const page = ({ title, description, path = '/', active = path, sharingImage, body, isHome = false, redirect, projectPage = false, errorPage = false }) => {
     const sharingAsset = sharingImage ?? site.socialImage ?? site.headshot?.src ?? site.hero?.src;
     const canonical = siteUrl && !errorPage ? `${siteUrl}${redirect ?? path}` : '';

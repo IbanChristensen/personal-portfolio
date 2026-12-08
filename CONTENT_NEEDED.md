@@ -19,5 +19,5 @@ Review this document before the first public release. Record confirmations or co
 | Business ethics | Verify the course and term and supply a redacted excerpt if approved. Keep the scenario hypothetical. |
 | Skills and growth | Verify any proficiency labels and map new evidence to the applicable sections. Confirm any skills marked as applied when adding proof. |
 | Accomplishments | Confirm chapter budget attribution and recruitment details for any additional metrics. |
-| Contact and résumé | Approve the separate public-safe draft before enabling downloads. Confirm LinkedIn and any professional email separately. The source PDF and private contact details remain outside Git. |
+| Contact and résumé | Approve the separate public-safe draft before enabling downloads. LinkedIn is approved. Confirm the exact professional email address before publishing an email link. The source PDF and private contact details remain outside Git. |
 | Release | Approve production domain, indexing, social card, and any published research or third-party assets. |

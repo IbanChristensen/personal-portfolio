@@ -112,13 +112,17 @@ test('both project indexes open every case study; cases load directly and share 
     await expect(primaryNav(page).getByRole('link', { name: group, exact: true })).toHaveAttribute('aria-current', 'page');
     expect((await page.goto(href)).status()).toBe(200);
     await expect(page.getByRole('contentinfo')).toContainText('Iban Christensen');
-    await expect(page.getByRole('contentinfo').getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/IbanChristensen');
+    await expect(page.getByRole('contentinfo').getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/ibanchristensen');
     await expect(page.locator('footer a[download], footer a[href^="mailto:"]')).toHaveCount(0);
   }
   for (const [, path] of nav) {
     await page.goto(path);
-    await expect(page.getByRole('contentinfo')).toContainText('Iban Christensen');
-    await expect(page.getByRole('contentinfo').getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/IbanChristensen');
+    const footer = page.getByRole('contentinfo');
+    await expect(footer).toContainText('Iban Christensen');
+    await expect(footer.getByRole('heading', {name: "Let's Connect."})).toBeVisible();
+    await expect(footer).toContainText('Houston, Texas');
+    await expect(footer.getByRole('link', {name: 'GitHub', exact: true})).toHaveCount(0);
+    await expect(page.getByRole('contentinfo').getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/ibanchristensen');
   }
 });
 
@@ -314,4 +318,11 @@ test('bounded visitor URL values remain inert on static routes', async ({ page }
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
   }
+});
+
+test('homepage Person schema points to the LinkedIn profile', async ({ page }) => {
+  await page.goto('/');
+  const person = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  expect(person['@type']).toBe('Person');
+  expect(person.sameAs).toEqual(['https://www.linkedin.com/in/ibanchristensen']);
 });
