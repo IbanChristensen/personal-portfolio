@@ -71,7 +71,7 @@ The repository target is [IbanChristensen/personal-portfolio](https://github.com
 3. When you approve publication, go to **Actions → Publish to GitHub Pages → Run workflow**. Select `main`, check the publication input, and run the workflow. Pushes alone do not start it.
 4. Open the URL reported by the deployment and check the homepage, direct project routes, media, and SEO metadata.
 
-The workflow builds with the Pages URL, which sets the asset and navigation prefix. All builds omit unverified metrics. To enable indexing after approval, set the Actions repository variable `ALLOW_INDEXING` to `true` and manually rerun the workflow. Local builds default to a root path and noindex.
+The workflow builds with the Pages URL, which sets the asset and navigation prefix. All builds omit unverified metrics. To enable indexing after approval, enable the `allow_indexing` input on a new manual Pages workflow run. Local builds default to a root path and noindex.
 
 See [Content and verification](CONTENT_NEEDED.md), [Media inventory and requests](ASSETS_NEEDED.md), [Development log](DEVELOPMENT_LOG.md), and [Test report](TEST_REPORT.md).
 
@@ -79,4 +79,4 @@ See [Content and verification](CONTENT_NEEDED.md), [Media inventory and requests
 
 Run `npm run test:security`, `npm test`, then `npm run check:release`. For a Pages-shaped build, supply the HTTPS project URL as `SITE_URL` and set `PUBLIC_RELEASE=true`. Regular test builds remain non-indexable. Publishing requires the manual workflow and a checked publication input. Read [SECURITY.md](SECURITY.md) for report and rollback guidance.
 
-Once search indexing is approved, set the GitHub Actions repository variable `ALLOW_INDEXING` to `true` and run the Pages workflow from main. For Google Search Console, use the [portfolio URL-prefix property](https://ibanchristensen.github.io/personal-portfolio/), choose HTML tag verification, save only the tag’s content value as the Actions repository variable `GOOGLE_SITE_VERIFICATION`, then deploy and verify ownership. Submit [sitemap.xml](https://ibanchristensen.github.io/personal-portfolio/sitemap.xml) and use URL Inspection. A Pages project path cannot publish origin-wide crawler directives. Manage any crawler preference at the actual host’s root robots.txt.
+Once search indexing is approved, run the Pages workflow from main with its `allow_indexing` input checked. For Google Search Console, use the [portfolio URL-prefix property](https://ibanchristensen.github.io/personal-portfolio/), choose HTML tag verification, save only the tag’s content value as the Actions repository variable `GOOGLE_SITE_VERIFICATION`, then deploy and verify ownership. Submit [sitemap.xml](https://ibanchristensen.github.io/personal-portfolio/sitemap.xml) and use URL Inspection. A Pages project path cannot publish origin-wide crawler directives. Manage any crawler preference at the actual host’s root robots.txt.

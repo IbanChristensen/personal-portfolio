@@ -9,6 +9,12 @@ on:
         required: true
         default: false
 
+      allow_indexing:
+        description: Allow search indexing for this deployment
+        type: boolean
+        required: true
+        default: false
+
 permissions:
   contents: read
 
@@ -50,7 +56,7 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
           PUBLIC_RELEASE: 'true'
-          ALLOW_INDEXING: ${{ vars.ALLOW_INDEXING }}
+          ALLOW_INDEXING: ${{ inputs.allow_indexing }}
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
       - run: npm run check:release
       - name: Scan the release artifact for secrets
