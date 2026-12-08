@@ -11,3 +11,9 @@
 - Confirm repository and working tree before Git work. Use descriptive commits and preserve existing user changes. Keep BeReading and other repositories outside this work.
 - Preserve the six-page navigation and case-study grouping. Add a legacy route when moving a published project. Validate both the root build and the GitHub Pages repository prefix. Keep the deployment workflow manual.
 - Use `content/galleries.json` for sorted, captioned WebP image and video entries. Strip EXIF and XMP without re-encoding supplied WebP where possible. Keep doubtful event associations marked for review and preserve full image framing.
+- Run `npm run test:security`, `npm test`, and `npm run check:release` after content, dependency, or rendering changes. Use a redacted secret scan and keep private reports and source materials outside Git.
+- Preserve the static content URL policy and production CSP. Test the Pages prefix and verify that approved artifacts exclude private files. Keep publication and indexing separately authorized.
+- Use `website-launch-toolkit/MASTER.md` for launch reviews. Read the numbered modules and select AUDIT or HARDEN according to the owner’s request. Baseline the actual stack and record evidence and limitations privately.
+- Preserve user changes. Use only bounded synthetic inputs in authorized local or staging environments. Keep production and external accounts read-only unless separately approved.
+- Review newly added inputs, URL or rendering paths, data flows, and dependencies. Enforce authorization and business rules server-side if protected features are ever added. Use the lockfile and least-privilege CI.
+- Never publish credentials, private documents, raw assets, customer data, sensitive metadata, or detailed audit results. Require owner approval for pushes, deployments, indexing, tracking, credential rotation, history rewrites, external security setting changes, paid services, and major architectural changes.

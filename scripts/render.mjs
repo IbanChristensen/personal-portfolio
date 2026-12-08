@@ -1,16 +1,15 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
-import { marked } from 'marked';
+import { createHash } from 'node:crypto';
+import { escape, contentUrl, mediaSrcset, renderMarkdown as md } from './content-safety.mjs';
+export { escape };
 
 const content = new URL('../content/', import.meta.url);
 const read = path => readFileSync(new URL(path, content), 'utf8');
-export const escape = value => String(value ?? '').replace(/[&<>"']/g, char =>
-  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-const md = value => marked.parse(value.trim());
 const withoutTitle = value => value.replace(/^# [^\n]+\s*/, '');
 const slugify = value => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
-const image = (asset, eager = false) => `<img src="${escape(asset.src)}" alt="${escape(asset.alt)}" ${asset.srcset ? `srcset="${escape(asset.srcset)}" sizes="(max-width: 760px) 100vw, 75vw"` : ''} ${asset.width && asset.height ? `width="${Number(asset.width)}" height="${Number(asset.height)}"` : ''} loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
-const photoCredit = asset => asset?.source ? `<figcaption class="photo-credit">${escape(asset.caption)} <a href="${escape(asset.source)}">Source</a> · <a href="${escape(asset.licenseUrl)}">${escape(asset.license)}</a></figcaption>` : '';
-const assetLink = asset => `<a class="outline" href="${escape(asset.href)}"${asset.download ? ' download' : ''}>${escape(asset.label)}</a>`;
+const image = (asset, eager = false) => `<img src="${contentUrl(asset.src, { media: true })}" alt="${escape(asset.alt)}" ${asset.srcset ? `srcset="${mediaSrcset(asset.srcset)}" sizes="(max-width: 760px) 100vw, 75vw"` : ''} ${asset.width && asset.height ? `width="${Number(asset.width)}" height="${Number(asset.height)}"` : ''} loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
+const photoCredit = asset => asset?.source ? `<figcaption class="photo-credit">${escape(asset.caption)} <a href="${contentUrl(asset.source)}">Source</a> · <a href="${contentUrl(asset.licenseUrl)}">${escape(asset.license)}</a></figcaption>` : '';
+const assetLink = asset => `<a class="outline" href="${contentUrl(asset.href)}"${asset.download ? ' download' : ''}>${escape(asset.label)}</a>`;
 const projectGroup = project => project.academic ? '/academic-projects/' : '/projects/';
 const projectUrl = project => `${projectGroup(project)}${project.slug}/`;
 
@@ -38,8 +37,8 @@ const gallery = (assets, label = 'Project media') => {
     ${multiple ? '<div class="gallery-controls" hidden><button type="button" data-step="-1" aria-label="Previous photo">‹</button><output aria-live="polite"></output><button type="button" data-step="1" aria-label="Next photo">›</button></div>' : ''}
     <div class="gallery-track" ${multiple ? 'tabindex="0" aria-label="Gallery slides"' : ''}>
     ${assets.map(asset => `<figure>${asset.type === 'video'
-      ? `<video controls playsinline preload="none" src="${escape(asset.src)}" ${asset.poster ? `poster="${escape(asset.poster)}"` : ''}>${asset.captions ? `<track kind="captions" src="${escape(asset.captions)}" srclang="en" label="English">` : ''}</video>`
-      : `<a class="gallery-image" href="${escape(asset.src)}" aria-label="Expand photo: ${escape(asset.alt)}">${image(asset)}</a>`}
+      ? `<video controls playsinline preload="none" src="${contentUrl(asset.src, { media: true })}" ${asset.poster ? `poster="${contentUrl(asset.poster, { media: true })}"` : ''}>${asset.captions ? `<track kind="captions" src="${contentUrl(asset.captions, { media: true })}" srclang="en" label="English">` : ''}</video>`
+      : `<a class="gallery-image" href="${contentUrl(asset.src, { media: true })}" aria-label="Expand photo: ${escape(asset.alt)}">${image(asset)}</a>`}
       ${asset.caption ? `<figcaption>${escape(asset.caption)}</figcaption>` : ''}</figure>`).join('')}
     </div></section>`;
 };
@@ -71,6 +70,9 @@ export function generate(directory, env = {}) {
     return `<a class="evidence" href="${projectUrl(project)}">${escape(project.title)}</a>`;
   }).join('');
   const siteUrl = env.SITE_URL ? new URL(env.SITE_URL).href.replace(/\/+$/, '') : '';
+  if (siteUrl && (!siteUrl.startsWith('https://') || /[?#]/.test(siteUrl))) {
+    throw new Error('SITE_URL must be a clean HTTPS base URL.');
+  }
   const base = siteUrl ? new URL(siteUrl).pathname.replace(/\/?$/, '/') : '/';
   const publicRelease = env.PUBLIC_RELEASE === 'true';
   const indexable = publicRelease && env.ALLOW_INDEXING === 'true' && Boolean(siteUrl);
@@ -93,32 +95,41 @@ export function generate(directory, env = {}) {
     </header>`;
   const footer = `<footer class="footer"><span>${escape(site.name)} <span class="footer-divider">/</span> ${escape(site.location)}</span>
     <div class="footer-links">${[...site.contact, ...(site.resume ? [{ ...site.resume, download: true }] : [])].map(assetLink).join('')}<a href="#main">Back to top</a></div></footer>`;
-  const page = ({ title, description, path = '/', active = path, sharingImage, body, isHome = false, redirect }) => {
+  const page = ({ title, description, path = '/', active = path, sharingImage, body, isHome = false, redirect, projectPage = false, errorPage = false }) => {
     const sharingAsset = sharingImage ?? site.socialImage ?? site.headshot?.src ?? site.hero?.src;
-    const canonical = siteUrl ? `${siteUrl}${redirect ?? path}` : '';
+    const canonical = siteUrl && !errorPage ? `${siteUrl}${redirect ?? path}` : '';
     const next = nav.findIndex(([,url]) => url === path);
     const nextPage = nav[(next + 1) % nav.length];
-    const schema = isHome ? { '@context': 'https://schema.org', '@type': 'Person', name: site.name,
-      ...(siteUrl ? { url: siteUrl } : {}), affiliation: { '@type': 'CollegeOrUniversity', name: site.education[0]?.organization } } : null;
+    const personId = siteUrl ? `${siteUrl}/#person` : undefined;
+    const schema = isHome ? { '@context': 'https://schema.org', '@type': 'Person', '@id': personId,
+      name: site.name, url: siteUrl ? siteUrl + '/' : undefined, sameAs: site.contact.filter(item => item.href.startsWith('https://')).map(item => item.href),
+      affiliation: { '@type': 'CollegeOrUniversity', name: site.education[0]?.organization } }
+      : projectPage ? { '@context': 'https://schema.org', '@type': 'WebPage', name: title, url: canonical || undefined, description,
+        author: { '@type': 'Person', '@id': personId, name: site.name } } : null;
+    const structuredData = schema ? JSON.stringify(schema).replace(/</g, '\\u003c') : '';
+    const hash = structuredData ? ` 'sha256-${createHash('sha256').update(structuredData).digest('base64')}'` : '';
+    const policy = `default-src 'none'; script-src 'self'${hash}; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'`;
     return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  ${env.DEV_SERVER ? '' : `<meta http-equiv="Content-Security-Policy" content="${escape(policy)}">`}
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/png" href="/favicon.png">
   <meta name="theme-color" content="#151b15">
   <title>${escape(title)}</title>
   <meta name="description" content="${escape(description)}">
   ${redirect ? `<meta http-equiv="refresh" content="0; url=${escape(base + redirect.slice(1))}">` : ''}
-  <meta name="robots" content="${indexable && !redirect ? 'index, follow' : 'noindex, nofollow'}">
-  ${env.GOOGLE_SITE_VERIFICATION && publicRelease ? `<meta name="google-site-verification" content="${escape(env.GOOGLE_SITE_VERIFICATION)}">` : ''}
+  <meta name="robots" content="${indexable && !redirect && !errorPage ? 'index, follow' : 'noindex, nofollow'}">
+  ${env.GOOGLE_SITE_VERIFICATION && publicRelease && isHome ? `<meta name="google-site-verification" content="${escape(env.GOOGLE_SITE_VERIFICATION)}">` : ''}
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(description)}">
   <meta property="og:type" content="${nav.some(([,url]) => url === path) ? 'website' : 'article'}">
   <meta name="twitter:card" content="${siteUrl && sharingAsset ? 'summary_large_image' : 'summary'}">
   ${canonical ? `<link rel="canonical" href="${escape(canonical)}"><meta property="og:url" content="${escape(canonical)}">` : ''}
   ${siteUrl && sharingAsset ? `<meta property="og:image" content="${escape(new URL(sharingAsset.replace(/^\//, ''), siteUrl + '/').href)}">` : ''}
-  ${schema ? `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>` : ''}
+  ${structuredData ? `<script type="application/ld+json">${structuredData}</script>` : ''}
   <link rel="stylesheet" href="/src/style.css">
   <script type="module" src="/src/client.js"></script>
 </head>
@@ -136,7 +147,7 @@ ${footer}
     <div class="timeline-copy"><p class="org">${escape(item.organization)} <span>${escape(item.location)}</span></p>
     ${md(item.description)}
     ${item.gem ? `<section class="gem-summary" aria-label="Global Energy Management specialization">
-      <p>${escape(item.gem.description)}</p><p><a href="${escape(item.gem.url)}">Explore the GEM Track at UH Bauer</a></p>
+      <p>${escape(item.gem.description)}</p><p><a href="${contentUrl(item.gem.url)}">Explore the GEM Track at UH Bauer</a></p>
     </section>` : ''}
     ${item.responsibilities?.length ? `<ul>${item.responsibilities.map(text => `<li>${escape(text)}</li>`).join('')}</ul>` : ''}
     ${item.achievements?.length ? `<ul>${item.achievements.map(text => `<li>${escape(text)}</li>`).join('')}</ul>` : ''}
@@ -147,7 +158,7 @@ ${footer}
 
   const home = `
     <section class="hero" id="home" aria-labelledby="hero-title">
-      ${site.hero?.src ? `<img class="hero-image" src="${escape(site.hero.src)}" alt="" ${site.hero.srcset ? `srcset="${escape(site.hero.srcset)}" sizes="100vw"` : ''} fetchpriority="high" decoding="async">` : ''}
+      ${site.hero?.src ? `<img class="hero-image" src="${contentUrl(site.hero.src, { media: true })}" alt="" ${site.hero.srcset ? `srcset="${mediaSrcset(site.hero.srcset)}" sizes="100vw"` : ''} fetchpriority="high" decoding="async">` : ''}
       <div class="hero-shade"></div>
       <div class="hero-inner wrap">
         <div class="hero-copy">
@@ -239,9 +250,9 @@ ${footer}
       <section class="record-section giving" id="philanthropy-and-community-impact">
         <h2>Philanthropy &amp; Community Impact</h2>
         ${phase.initiatives.filter(item => !publicRelease || !item.reviewOnly).map(item => `<article class="leadership-feature">
-          <div><h3>${escape(item.title)}</h3><div class="prose">${md(item.body)}${item.href ? `<a class="outline" href="${escape(item.href)}">Explore Trek for Troops</a>` : ''}
+          <div><h3>${escape(item.title)}</h3><div class="prose">${md(item.body)}${item.href ? `<a class="outline" href="${contentUrl(item.href)}">Explore Trek for Troops</a>` : ''}
           ${item.reviewOnly ? '<p class="review-note">Initiative details and photo association pending confirmation.</p>' : ''}</div></div>
-          ${item.href ? `<a href="${escape(item.href)}" class="trek-preview">${image(projectsBySlug.get('trek-for-troops').hero)}</a>` : galleryFor(item.gallery, item.title + ' photos')}
+          ${item.href ? `<a href="${contentUrl(item.href)}" class="trek-preview">${image(projectsBySlug.get('trek-for-troops').hero)}</a>` : galleryFor(item.gallery, item.title + ' photos')}
         </article>`).join('')}
       </section>
     </section>`;
@@ -264,7 +275,7 @@ ${footer}
     <div><h2>${escape(impact.label)}</h2><p>${escape(impact.context)}</p></div>
   </div></section>`;
   const pages = new Map([
-    ['/', page({ title: `${site.name} — Portfolio`, description: site.description, isHome: true, body: home + interests + future })]
+    ['/', page({ title: `${site.name} — Finance & Energy Portfolio`, description: site.description, isHome: true, body: home + interests + future })]
   ]);
   const mainPages = [
     ['/experience/', 'Education & Experience', 'Finance education, energy coursework, and accounting experience.', experience],
@@ -288,7 +299,7 @@ ${footer}
     const path = projectUrl(project);
     pages.set(path, page({
       title: `${project.title} — ${site.name}`, description: project.subtitle, path, active: projectGroup(project),
-      sharingImage: project.hero?.src,
+      sharingImage: project.hero?.src, projectPage: true,
       body: `<section class="case-top"><div class="wrap"><a class="back-link" href="${projectGroup(project)}">${project.academic ? 'Academic Projects' : 'Projects &amp; Ventures'}</a>
         <p class="eyebrow">${escape(project.category)} · ${escape(project.status)}</p>
         <h1>${escape(project.title)}</h1><p class="case-subtitle">${escape(project.subtitle)}</p>
@@ -310,7 +321,7 @@ ${footer}
     pages.set(path, page({ path, redirect, title: 'Project moved', description: 'This case study has a new address.',
       body: `<section class="section wrap not-found"><h1>Project moved</h1><a href="${redirect}">Open the case study</a></section>` }));
   }
-  pages.set('/404/', page({ title: `Page unavailable — ${site.name}`, description: 'The requested portfolio page is unavailable.', body: '<section class="section wrap not-found"><h1>Page unavailable</h1><a class="text-link" href="/">Return home</a></section>' }));
+  pages.set('/404/', page({ path: '/404/', errorPage: true, title: `Page unavailable — ${site.name}`, description: 'The requested portfolio page is unavailable.', body: '<section class="section wrap not-found"><h1>Page unavailable</h1><a class="text-link" href="/">Return home</a></section>' }));
 
   const inputs = {};
   for (const [path, html] of pages) {
@@ -319,5 +330,5 @@ ${footer}
     writeFileSync(file, html);
     inputs[slugify(path.replace(/^\//, '')) || 'home'] = file;
   }
-  return { inputs, reviewMedia: publicRelease ? Object.values(galleries).flat().filter(asset => asset.reviewOnly).map(asset => asset.src) : [], aliases: Object.keys(aliases), base, routes: [...pages.keys()].filter(path => path !== '/404/'), siteUrl, indexable };
+  return { inputs, reviewMedia: publicRelease ? Object.values(galleries).flat().filter(asset => asset.reviewOnly).map(asset => contentUrl(asset.src, { media: true })) : [], aliases: Object.keys(aliases), base, routes: [...pages.keys()].filter(path => path !== '/404/'), siteUrl, indexable };
 }

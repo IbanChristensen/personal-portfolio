@@ -103,7 +103,7 @@ if (document.querySelector('[data-gallery]') && 'HTMLDialogElement' in window) {
   dialog.setAttribute('aria-label', 'Full-screen photo viewer');
   dialog.innerHTML = `<button type="button" class="viewer-close" autofocus>Close photo</button>
     <button type="button" class="viewer-previous" aria-label="Previous photo">‹</button>
-    <figure><img alt=""><figcaption></figcaption></figure>
+    <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
     <button type="button" class="viewer-next" aria-label="Next photo">›</button>`;
   document.body.append(dialog);
   const close = dialog.querySelector('.viewer-close');

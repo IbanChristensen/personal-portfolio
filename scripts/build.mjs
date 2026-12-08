@@ -11,14 +11,14 @@ const { values: options } = parseArgs({ options: {
   dev: { type: 'boolean' }, host: { type: 'string' }, port: { type: 'string' }, strictPort: { type: 'boolean' }
 } });
 const dev = options.dev;
-const env = loadEnv(dev ? 'development' : 'production', root, '');
+const env = { ...loadEnv(dev ? 'development' : 'production', root, ''), DEV_SERVER: dev };
 rmSync(staging, { recursive: true, force: true });
 const { inputs, indexable, routes, siteUrl, base, aliases, reviewMedia } = generate(staging, env);
 
 const rewriteRoutes = server => {
   server.middlewares.use((req, res, next) => {
     const path = req.url?.split('?')[0];
-    if (!path || !/^\/(?:[a-z0-9-]+\/?)*$/.test(path) || path.startsWith('/media/') || path.startsWith('/fonts/')) return next();
+    if (!path || !/^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*\/?)?$/.test(path) || path.startsWith('/media/') || path.startsWith('/fonts/')) return next();
     if (routes.includes(`${path}/`)) {
       res.writeHead(308, { Location: `${path}/` });
       res.end();
@@ -78,6 +78,12 @@ if (dev) {
   }
   for (const path of reviewMedia) rmSync(`${output}${path}`, { force: true });
   writeFileSync(`${output}/.nojekyll`, '');
-  writeFileSync(`${output}/robots.txt`, indexable ? `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
+  // A project-subpath robots.txt does not control the origin. Avoid publishing a misleading policy there.
+  if (base === '/') {
+    const training = "User-agent: GPTBot\nDisallow: /\n\n";
+    writeFileSync(`${output}/robots.txt`, training + (indexable
+      ? `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`
+      : 'User-agent: *\nDisallow: /\n'));
+  }
   writeFileSync(`${output}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${siteUrl ? routes.filter(path => !aliases.includes(path)).map(path => `<url><loc>${escape(siteUrl + path)}</loc></url>`).join('') : ''}</urlset>\n`);
 }

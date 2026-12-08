@@ -184,7 +184,7 @@ test('automated accessibility on all main pages and a case study', async ({ page
   for (const path of [...nav.map(([, path]) => path), '/projects/trek-for-troops/']) {
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready);
-    const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    const scan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(scan.violations, path).toEqual([]);
   }
 });
@@ -247,7 +247,7 @@ test('gallery buttons, arrow keys, full-screen viewing, Escape and focus restore
   await expect(viewer).toBeVisible();
   await expect(viewer.getByRole('button', { name: 'Close photo' })).toBeFocused();
   await expect(viewer.locator('img')).toHaveCSS('object-fit', 'contain');
-  expect((await new AxeBuilder({page}).include('.photo-viewer').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze()).violations).toEqual([]);
+  expect((await new AxeBuilder({page}).include('.photo-viewer').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
   await page.keyboard.press('ArrowRight');
   await expect(viewer.locator('img')).toHaveAttribute('src', /chapter-awards-group/);
   await page.keyboard.press('Escape');
@@ -298,5 +298,20 @@ test('education and each case study show the intended credited imagery', async (
     const photo = page.locator('.case-cover img');
     expect(await photo.evaluate(async img => { await img.decode(); return img.naturalWidth; })).toBeGreaterThan(0);
     if (item.hero?.source) await expect(page.locator('.case-cover figcaption')).toContainText(item.hero.license);
+  }
+});
+
+test('bounded visitor URL values remain inert on static routes', async ({ page }) => {
+  const label = 'phase4-synthetic-東京';
+  for (const suffix of ['?q=', `?q=${encodeURIComponent('<sample> ' + label)}#${label}`, '?q=' + 'x'.repeat(2048), '?q=%ZZ']) {
+    const response = await page.goto('/' + suffix);
+    expect(response.status()).toBe(200);
+    await expect(page.locator('body')).not.toContainText(label);
+    await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute('content', /connect-src 'none'/);
+  }
+  for (const route of ['/missing-phase4/', '/projects/%E6%9D%B1%E4%BA%AC/']) {
+    expect((await page.goto(route)).status()).toBe(404);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
   }
 });
